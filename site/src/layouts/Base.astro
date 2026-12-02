@@ -23,9 +23,8 @@ const nav = [
 ];
 
 const photoCredits = [
-  ['Jakub Hałun', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii_at_sunset,_Miyajima,_Japan,_20240816_1829_4161.jpg'],
-  ['DXR', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kare-sansui_zen_garden,_Ry%C5%8Dan-ji,_Kyoto_20190416_1.jpg'],
-  ['Norkiña', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kumitachi_de_Aikido_en_Kaizen_Dojo.jpg'],
+  ['Norkiña (kumitachi)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kumitachi_de_Aikido_en_Kaizen_Dojo.jpg'],
+  ['Norkiña (seiza)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Practicantes_de_Aikido_en_seiza_,Kaizen_Dojo.jpg'],
 ];
 ---
 <html lang="pt-BR">
@@ -133,21 +132,6 @@ const photoCredits = [
         toggle.querySelector('.nav-icon-close')?.classList.toggle('hidden', !open);
       });
 
-      // Reveal on scroll (micro-interação do design system)
-      const revealables = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && revealables.length) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
-            }
-          });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-        revealables.forEach((el) => io.observe(el));
-      } else {
-        revealables.forEach((el) => el.classList.add('is-visible'));
-      }
     </script>
   </body>
 </html>

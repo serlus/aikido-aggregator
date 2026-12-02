@@ -77,6 +77,20 @@ export function place(city, country) {
 /** "Christian Tissier — site oficial (agenda...)" -> "Christian Tissier" */
 export const sourceShort = (name) => (name ?? '').split(/\s+[—–]\s+/)[0];
 
+/**
+ * O título original diz algo além de data e local? ("Stage de Pâques" sim;
+ * "19 décembre > Paris Vincennes" não.) Títulos sem o separador " > " contam.
+ */
+function addsInfo(orig, city) {
+  if (!orig.includes('>')) return true;
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const c = norm(city ?? '');
+  const rest = orig.split('>').map((x) => x.trim()).filter(Boolean)
+    .filter((seg, i) => !(i === 0 && /\d/.test(seg)))
+    .filter((seg) => { const n = norm(seg); return !(c && (n.includes(c) || c.includes(n.replace(/\s*\(.*\)\s*/, '')))); });
+  return rest.length > 0;
+}
+
 /** Tudo que o card de evento mostra. */
 export function eventView(e) {
   const instructor = e.instructor ?? SOURCE_INSTRUCTOR[e.source_id] ?? null;
@@ -85,8 +99,10 @@ export function eventView(e) {
   const translated = Boolean(e.title_pt);
   const isCity = e.city && !PLACE_AS_COUNTRY[e.city];
   const em = isCity ? `em ${e.city}` : (COUNTRY_PREP[where.country] ?? `em ${where.label}`);
-  const title = translated ? e.title_pt : `${typeLabel} ${em}`;
-  const showOriginal = !translated && e.lang && e.lang !== 'pt' && e.title_orig;
+  // Sem tradução, o título vem dos dados estruturados: quem ensina e onde.
+  const title = translated ? e.title_pt : `${(instructor ?? typeLabel).replace(/ /g, '\u00a0')} ${em}`;
+  const showOriginal = !translated && e.lang && e.lang !== 'pt' && e.title_orig && addsInfo(e.title_orig, e.city);
+  const src = sourceShort(e.source_name);
   return {
     title,
     typeLabel,
@@ -98,7 +114,9 @@ export function eventView(e) {
     date: dateBlock(e.starts_at, e.ends_at),
     original: showOriginal ? { text: e.title_orig, lang: e.lang } : null,
     url: e.url,
-    source: sourceShort(e.source_name),
+    instructorInTitle: !translated && Boolean(instructor),
+    source: src,
+    sourceIsInstructor: Boolean(instructor) && src === instructor,
   };
 }
 

@@ -47,6 +47,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   background: var(--color-washi);
   color: var(--color-sumi);
   font-feature-settings: "palt" 0;
@@ -70,7 +71,7 @@ html { scrollbar-color: var(--color-tatami-d) var(--color-tatami-l); }
 
 /* Assinatura do mundo -------------------------------------------------- */
 
-/* Trama de igusa: fios de palha finos e irregulares, só na moldura. */
+/* Trama de igusa: fios de palha finos em passo de 6px, só na moldura (header, abertura, fechamento). */
 .tatami {
   background-color: var(--color-tatami);
   background-image:
@@ -81,12 +82,16 @@ html { scrollbar-color: var(--color-tatami-d) var(--color-tatami-l); }
       transparent 4px 6px);
 }
 
-/* Heri: faixa de tecido índigo com fio de brocado dourado. */
+/* Heri: faixa de tecido índigo com dois fios de ourela em dourado. */
 .heri {
-  height: 10px;
-  background:
-    linear-gradient(var(--color-heri) 0 4px, transparent 4px 6px, var(--color-heri) 6px 10px),
-    repeating-linear-gradient(90deg, var(--color-kin-l) 0 6px, var(--color-heri) 6px 14px);
+  height: 14px;
+  background: linear-gradient(
+    var(--color-heri) 0 3px,
+    var(--color-kin-l) 3px 4px,
+    var(--color-heri) 4px 10px,
+    var(--color-kin-l) 10px 11px,
+    var(--color-heri) 11px 14px
+  );
 }
 
 /* Marca pincelada (kanji de seção) */
@@ -141,13 +146,17 @@ p, li { text-wrap: pretty; }
 
 .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Reveal on scroll: só esconde quando há JS (html.js). */
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* Momento único: o kanji de abertura se revela de cima para baixo, no sentido do pincel.
+   Só com JS e só sem redução de movimento; o conteúdo nunca depende disso. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .pincel {
+    animation: pincel 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
 }
-html.js .reveal.is-visible { opacity: 1; transform: none; }
+@keyframes pincel {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
 
 /* Grayscale reveal (imagens editoriais) */
 .img-reveal { filter: grayscale(0.85) contrast(1.02); transition: filter 0.5s ease; }
@@ -155,7 +164,6 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html.js .reveal { opacity: 1; transform: none; transition: none; }
   .img-reveal { transition: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
