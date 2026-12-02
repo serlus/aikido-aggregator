@@ -23,7 +23,7 @@ const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title
   <!-- Abertura: segunda esteira de tatame, emendada ao cabeçalho -->
   <section class="tatami px-5 md:px-10" aria-labelledby="titulo-home">
     <div class="max-w-6xl mx-auto py-8 md:py-12 grid grid-cols-[auto_1fr] gap-6 sm:gap-10 items-start">
-      <span class="marca marca-v text-[clamp(2.6rem,6.5vw,5.25rem)] select-none" aria-hidden="true" title="合気道 — aikidō">合気道</span>
+      <span class="marca marca-v pincel text-[clamp(2.6rem,6.5vw,5.25rem)] select-none" aria-hidden="true" title="合気道 — aikidō">合気道</span>
       <div class="min-w-0 self-center">
         <h1 id="titulo-home" class="titulo text-[clamp(2.25rem,5.4vw,4.25rem)] max-w-[20ch]">O aikido do mundo, em português</h1>
         <p class="mt-4 max-w-[56ch] text-[1.05rem] sm:text-lg leading-relaxed text-oliva">
@@ -66,6 +66,12 @@ const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title
             </li>
           ))}
         </ul>
+      )}
+
+      {events.length > VISIBLE && (
+        <p id="mais-eventos" class="js-only mt-5 text-[0.95rem] text-sumi-2">
+          <span data-mais>+{events.length - VISIBLE}</span> na <a class="link-kin font-bold" href={u('agenda/')}>agenda completa</a>.
+        </p>
       )}
 
       <div id="regiao-vazia" class="modulo p-6 hidden" role="status">
@@ -145,6 +151,7 @@ const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title
     .aba:hover { border-color: var(--color-oliva); color: var(--color-sumi); }
     .aba[aria-pressed="true"] { background: var(--color-heri); border-color: var(--color-heri); color: var(--color-washi); }
     .aba[aria-pressed="true"] span { color: var(--color-kin-l); }
+    .aba[aria-pressed="true"]:focus-visible { outline-color: var(--color-kin-l); box-shadow: 0 0 0 5px var(--color-heri); }
 
     .noticia:hover { background: color-mix(in srgb, var(--color-tatami-l) 55%, transparent); }
     .noticia:focus-within { outline: 2px solid var(--color-kin); outline-offset: 2px; }
@@ -178,6 +185,12 @@ const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title
         li.hidden = !mostra;
       });
       vazio?.classList.toggle('hidden', n > 0);
+      const mais = document.getElementById('mais-eventos');
+      if (mais) {
+        mais.hidden = n <= MAX;
+        const alvo = mais.querySelector('[data-mais]');
+        if (alvo) alvo.textContent = `+${Math.max(0, n - MAX)}`;
+      }
       if (nome) nome.textContent = `Nenhum evento ${rotulo}`;
     }
 

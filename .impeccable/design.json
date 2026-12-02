@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:00:54Z",
+  "title": "Design System: AikiHub",
+  "extensions": {
+    "colorMeta": {
+      "heri": {
+        "role": "primary",
+        "displayName": "Índigo do Heri",
+        "canonical": "oklch(26.2% 0.030 267.5)",
+        "tonalRamp": [
+          "#080b12",
+          "#21252f",
+          "#3c4250",
+          "#5a6173",
+          "#7a8295",
+          "#9ea5b6",
+          "#c3c9d7",
+          "#eaeefa"
+        ]
+      },
+      "kin": {
+        "role": "secondary",
+        "displayName": "Ouro Velho",
+        "canonical": "oklch(50.1% 0.097 84.5)",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#563d00",
+          "#7b5c0c",
+          "#9d7d37",
+          "#bda167",
+          "#dec697",
+          "#ffecc7"
+        ]
+      },
+      "kin-l": {
+        "role": "secondary",
+        "displayName": "Ouro do Brocado",
+        "canonical": "oklch(72.7% 0.126 86.9)",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#5b3c00",
+          "#805a00",
+          "#a37c00",
+          "#c2a04f",
+          "#e2c686",
+          "#ffecbb"
+        ]
+      },
+      "washi": {
+        "role": "neutral",
+        "displayName": "Washi",
+        "canonical": "oklch(96.9% 0.007 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#42423f",
+          "#61615d",
+          "#83837e",
+          "#a5a5a1",
+          "#c9c9c6",
+          "#efefec"
+        ]
+      },
+      "tatami": {
+        "role": "neutral",
+        "displayName": "Palha de Tatame",
+        "canonical": "oklch(84.9% 0.059 104.3)",
+        "tonalRamp": [
+          "#0d0c00",
+          "#28260d",
+          "#464322",
+          "#66633b",
+          "#88855b",
+          "#aaa783",
+          "#cdcbad",
+          "#f1f0d8"
+        ]
+      },
+      "tatami-l": {
+        "role": "neutral",
+        "displayName": "Tatame Claro",
+        "canonical": "oklch(93.2% 0.030 102.9)",
+        "tonalRamp": [
+          "#0c0b04",
+          "#27261a",
+          "#444333",
+          "#64624e",
+          "#85836f",
+          "#a8a693",
+          "#cbcaba",
+          "#f0efe3"
+        ]
+      },
+      "tatami-d": {
+        "role": "neutral",
+        "displayName": "Palha Escura",
+        "canonical": "oklch(71.2% 0.074 104.6)",
+        "tonalRamp": [
+          "#0e0c00",
+          "#292603",
+          "#474417",
+          "#68632e",
+          "#89854f",
+          "#aba879",
+          "#cecca5",
+          "#f2f0d2"
+        ]
+      },
+      "sumi": {
+        "role": "neutral",
+        "displayName": "Sumi",
+        "canonical": "oklch(22.7% 0.006 135.0)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242623",
+          "#414340",
+          "#60625e",
+          "#81837f",
+          "#a3a6a2",
+          "#c8cac7",
+          "#edefed"
+        ]
+      },
+      "sumi-2": {
+        "role": "neutral",
+        "displayName": "Sumi Suave",
+        "canonical": "oklch(41.6% 0.013 118.4)",
+        "tonalRamp": [
+          "#0b0c08",
+          "#242621",
+          "#41433c",
+          "#60625a",
+          "#81847b",
+          "#a4a69e",
+          "#c8cac3",
+          "#eeefea"
+        ]
+      },
+      "meta": {
+        "role": "neutral",
+        "displayName": "Cinza Meta",
+        "canonical": "oklch(47.7% 0.016 116.2)",
+        "tonalRamp": [
+          "#0b0c08",
+          "#252620",
+          "#41433b",
+          "#606258",
+          "#818479",
+          "#a4a69d",
+          "#c8cac2",
+          "#eeefe9"
+        ]
+      },
+      "oliva": {
+        "role": "neutral",
+        "displayName": "Oliva",
+        "canonical": "oklch(38.3% 0.041 108.2)",
+        "tonalRamp": [
+          "#0c0c03",
+          "#262616",
+          "#43442e",
+          "#636348",
+          "#848568",
+          "#a7a78e",
+          "#cacbb6",
+          "#eff0df"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 da home, em mincho 800, até 20ch."
+      },
+      "headline-page": {
+        "displayName": "Headline Page",
+        "purpose": "H1 das páginas internas, ao lado da marca pincelada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção, alinhados pela base ao kanji de marca."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título do card de evento (1,3rem no celular, 1,55rem a partir de 640px)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Dia no bloco de data do card, algarismos tabulares (2rem no celular)."
+      },
+      "title-list": {
+        "displayName": "Title List",
+        "purpose": "Título de notícia em lista, gothic 700, até duas linhas."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Lead das aberturas em oliva sobre palha, 56–62ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido e campos de card."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navegação, abas de região e chips de filtro."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mês, tipo de evento, rótulos de filtro, botões. Sem caixa-alta."
+      },
+      "mark": {
+        "displayName": "Mark",
+        "purpose": "Kanji pincelado de seção, aria-hidden, sempre com título em português."
+      },
+      "mark-hero": {
+        "displayName": "Mark Hero",
+        "purpose": "合気道 vertical da abertura da home; o único traçado animado."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Só identificadores técnicos na página de status."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-state",
+        "value": "0.2s ease",
+        "purpose": "Transições de cor, borda e fundo em links, abas, chips e botões."
+      },
+      {
+        "name": "card-state",
+        "value": "0.25s ease",
+        "purpose": "Troca de tom e de borda lateral do card de evento no hover."
+      },
+      {
+        "name": "pincel",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s",
+        "purpose": "Único momento animado: clip-path de cima para baixo no kanji 合気道 da abertura da home; só com JS e sem prefers-reduced-motion."
+      },
+      {
+        "name": "img-reveal",
+        "value": "0.5s ease",
+        "purpose": "Foto documental sai de 85% de escala de cinza para cor no hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal de uma faixa (ex.: \"Ver o diretório\"): heri cheio, texto washi.",
+      "html": "<a href=\"#\" class=\"ds-botao ds-botao-cheio\">Ver o diretório</a>",
+      "css": ".ds-botao { display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.25rem; border: 2px solid var(--color-heri); border-radius: 4px; font-family: var(--font-sans); font-weight: 700; color: var(--color-heri); background: transparent; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-botao-cheio { background: var(--color-heri); color: var(--color-washi); } .ds-botao-cheio:hover { background: #2c3447; color: var(--color-washi); } .ds-botao:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação alternativa sobre a palha: contorno heri, ganha fundo washi no hover.",
+      "html": "<a href=\"#\" class=\"ds-botao\">Sugerir uma fonte</a>",
+      "css": ".ds-botao { display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.25rem; border: 2px solid var(--color-heri); border-radius: 4px; font-family: var(--font-sans); font-weight: 700; color: var(--color-heri); background: transparent; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-botao:hover { background: var(--color-washi); } .ds-botao:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Aba de região / chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Filtro alternável (aria-pressed); o ativo vira heri cheio com contagem em kin-l.",
+      "html": "<div class=\"ds-abas\" role=\"group\" aria-label=\"Filtrar por região\"><button type=\"button\" class=\"ds-aba\" aria-pressed=\"true\">Todas <span>18</span></button><button type=\"button\" class=\"ds-aba\" aria-pressed=\"false\">Brasil <span>0</span></button><button type=\"button\" class=\"ds-aba\" aria-pressed=\"false\">Europa <span>14</span></button></div>",
+      "css": ".ds-abas { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-aba { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.85rem; border: 1px solid var(--color-tatami-d); border-radius: 4px; background: var(--color-washi); color: var(--color-sumi-2); font-family: var(--font-sans); font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .ds-aba span { color: var(--color-meta); font-weight: 700; font-variant-numeric: tabular-nums; } .ds-aba:hover { border-color: var(--color-oliva); color: var(--color-sumi); } .ds-aba[aria-pressed=\"true\"] { background: var(--color-heri); border-color: var(--color-heri); color: var(--color-washi); } .ds-aba[aria-pressed=\"true\"] span { color: var(--color-kin-l); } .ds-aba:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 3px; }"
+    },
+    {
+      "name": "Card de evento (módulo de tatame)",
+      "kind": "card",
+      "refersTo": "card-event",
+      "description": "Módulo 2:1: bloco de data em mincho, título, selo de idioma, local e linha \"Abrir na fonte\".",
+      "html": "<article class=\"ds-evento\"><time class=\"ds-data\" datetime=\"2027-01-17\"><span class=\"ds-dia\">17–18</span><span class=\"ds-mes\">jan</span><span class=\"ds-ano\">2027</span></time><div class=\"ds-corpo\"><h3 class=\"ds-titulo-card\"><a href=\"#\">Seminário com Christian Tissier em Paris</a></h3><p class=\"ds-orig\"><span class=\"ds-selo\">FR</span><span lang=\"fr\">Stage Christian Tissier – Paris</span></p><p class=\"ds-local\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>Paris Vincennes, França</p><p class=\"ds-pe\"><span class=\"ds-tipo\">Seminário</span><span class=\"ds-fonte\">Abrir na fonte <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></p></div></article>",
+      "css": ".ds-evento { position: relative; display: flex; gap: 1.5rem; padding: 1.5rem; max-width: 36rem; aspect-ratio: 2 / 1; background: var(--color-tatami-l); border-block: 4px solid var(--color-heri); border-inline: 1px solid var(--color-tatami-d); color: var(--color-sumi); font-family: var(--font-sans); transition: background-color 0.25s ease, border-color 0.25s ease; } .ds-evento:hover { background: #f2f0dd; border-inline-color: var(--color-oliva); } .ds-evento:focus-within { outline: 2px solid var(--color-kin); outline-offset: 3px; } .ds-evento a:focus-visible { outline: none; } .ds-data { flex: none; width: 5rem; text-align: center; border-inline-end: 1px solid var(--color-tatami-d); padding-inline-end: 1.25rem; } .ds-dia { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; } .ds-mes { display: block; margin-top: 0.375rem; font-size: 0.875rem; font-weight: 700; } .ds-ano { display: block; font-size: 0.75rem; color: var(--color-meta); } .ds-corpo { min-width: 0; flex: 1; display: flex; flex-direction: column; } .ds-titulo-card { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; line-height: 1.05; letter-spacing: -0.02em; } .ds-titulo-card a { color: inherit; text-decoration: none; transition: color 0.2s ease; } .ds-titulo-card a::after { content: \"\"; position: absolute; inset: 0; } .ds-evento:hover .ds-titulo-card a, .ds-evento:hover .ds-fonte { color: var(--color-kin); } .ds-orig { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--color-meta); } .ds-selo { display: inline-flex; padding: 0 0.35em; margin-inline-end: 0.4em; border: 1px solid var(--color-tatami-d); border-radius: 3px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; color: var(--color-oliva); background: var(--color-washi); } .ds-local { display: flex; align-items: center; gap: 0.375rem; margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--color-sumi-2); } .ds-local svg { color: var(--color-oliva); } .ds-pe { margin: auto 0 0; padding-top: 0.625rem; border-top: 1px solid var(--color-tatami-d); display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; } .ds-tipo { font-weight: 700; color: var(--color-oliva); } .ds-fonte { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--color-sumi-2); transition: color 0.2s ease; }"
+    },
+    {
+      "name": "Abertura de seção",
+      "kind": "custom",
+      "refersTo": "typography.mark",
+      "description": "Kanji pincelado aria-hidden + título em mincho alinhados pela base, com link de ouro opcional.",
+      "html": "<div class=\"ds-abertura\"><div class=\"ds-abertura-par\"><span class=\"ds-marca\" aria-hidden=\"true\" title=\"予定 — yotei, agenda\">予定</span><h2 class=\"ds-titulo\">Próximos eventos</h2></div><a href=\"#\" class=\"ds-link-kin\">Agenda completa <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-abertura { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 2rem; } .ds-abertura-par { display: flex; align-items: flex-end; gap: 1.25rem; min-width: 0; } .ds-marca { font-family: var(--font-brush); font-weight: 400; line-height: 1; font-size: clamp(2.25rem, 5vw, 3.25rem); color: var(--color-sumi); margin-bottom: -0.25rem; } .ds-titulo { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--color-sumi); text-wrap: balance; } .ds-link-kin { display: inline-flex; align-items: center; gap: 0.375rem; padding-bottom: 0.25rem; font-family: var(--font-sans); font-weight: 700; color: var(--color-sumi); text-decoration: underline; text-decoration-color: var(--color-kin-l); text-decoration-thickness: 2px; text-underline-offset: 0.22em; transition: color 0.2s ease, text-decoration-color 0.2s ease; } .ds-link-kin:hover { color: var(--color-kin); text-decoration-color: var(--color-kin); } .ds-link-kin:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Cabeçalho de tatame com faixa heri",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Moldura de palha com trama, logotipo em mincho com ponto kin, navegação oliva com ativo sublinhado em heri, fechada pela faixa heri.",
+      "html": "<header class=\"ds-cabecalho\"><nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#\" class=\"ds-logo\">aiki<span>.</span>hub</a><ul><li><a href=\"#\" class=\"ds-nav-link is-active\" aria-current=\"page\">Agenda</a></li><li><a href=\"#\" class=\"ds-nav-link\">Notícias</a></li><li><a href=\"#\" class=\"ds-nav-link\">Diretório</a></li><li><a href=\"#\" class=\"ds-nav-link\">Status</a></li></ul></nav><div class=\"ds-heri\" aria-hidden=\"true\"></div></header>",
+      "css": ".ds-cabecalho { background-color: var(--color-tatami); background-image: repeating-linear-gradient(0deg, rgb(69 69 43 / 0.07) 0 1px, transparent 1px 3px, rgb(255 255 240 / 0.10) 3px 4px, transparent 4px 6px); } .ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 2.5rem; } .ds-nav ul { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-logo { padding: 0.875rem 0; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--color-sumi); text-decoration: none; } .ds-logo span { color: var(--color-kin); } .ds-nav-link { position: relative; display: block; padding: 0.5rem 0.75rem; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500; color: var(--color-oliva); text-decoration: none; transition: color 0.2s ease; } .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--color-sumi); } .ds-nav-link.is-active::after { content: \"\"; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 2px; background: var(--color-heri); } .ds-nav-link:focus-visible, .ds-logo:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 3px; border-radius: 2px; } .ds-heri { height: 14px; background: linear-gradient(var(--color-heri) 0 3px, var(--color-kin-l) 3px 4px, var(--color-heri) 4px 10px, var(--color-kin-l) 10px 11px, var(--color-heri) 11px 14px); }"
+    },
+    {
+      "name": "Selo de idioma",
+      "kind": "chip",
+      "refersTo": "badge-lang",
+      "description": "Código do idioma original antes de um título ainda não traduzido.",
+      "html": "<p class=\"ds-linha-orig\"><span class=\"ds-selo\" title=\"Título original, ainda sem tradução\">JA</span><span lang=\"ja\">鏡開き式のお知らせ</span></p>",
+      "css": ".ds-linha-orig { font-family: var(--font-sans); font-size: 0.875rem; color: var(--color-meta); } .ds-selo { display: inline-flex; align-items: center; padding: 0 0.35em; margin-inline-end: 0.4em; border: 1px solid var(--color-tatami-d); border-radius: 3px; font-size: max(0.75rem, 0.7em); font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; vertical-align: 0.12em; color: var(--color-oliva); background: var(--color-washi); }"
+    },
+    {
+      "name": "Linha de notícia",
+      "kind": "custom",
+      "refersTo": "typography.title-list",
+      "description": "Linha clicável com data em meta à esquerda, título gothic 700 e fonte/país; divisórias de palha escura.",
+      "html": "<ul class=\"ds-noticias\"><li class=\"ds-noticia\"><time datetime=\"2026-11-28\">28 nov 2026</time><div><h3><a href=\"#\">Abertura das inscrições para o seminário de inverno</a></h3><p>Aikikai Hombu Dojo · Japão</p></div></li><li class=\"ds-noticia\"><time datetime=\"2026-11-25\">25 nov 2026</time><div><h3><span class=\"ds-selo\">FR</span><a href=\"#\" lang=\"fr\">Stage national d’hiver</a></h3><p>FFAAA · França</p></div></li></ul>",
+      "css": ".ds-noticias { list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--color-tatami-d); font-family: var(--font-sans); } .ds-noticia { position: relative; display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.25rem 1.5rem; padding: 1.25rem 0; } .ds-noticia + .ds-noticia { border-top: 1px solid var(--color-tatami-d); } .ds-noticia:hover { background: color-mix(in srgb, var(--color-tatami-l) 55%, transparent); } .ds-noticia:focus-within { outline: 2px solid var(--color-kin); outline-offset: 2px; } .ds-noticia time { font-size: 0.875rem; color: var(--color-meta); font-variant-numeric: tabular-nums; } .ds-noticia h3 { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.375; } .ds-noticia a { color: var(--color-sumi); text-decoration: none; transition: color 0.2s ease; } .ds-noticia a::after { content: \"\"; position: absolute; inset: 0; } .ds-noticia a:hover { color: var(--color-kin); } .ds-noticia a:focus-visible { outline: none; } .ds-noticia p { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--color-meta); } .ds-selo { display: inline-flex; padding: 0 0.35em; margin-inline-end: 0.4em; border: 1px solid var(--color-tatami-d); border-radius: 3px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; vertical-align: 0.12em; color: var(--color-oliva); background: var(--color-washi); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Tatame do Dojo",
+    "overview": "**Creative North Star: \"O Tatame do Dojo\"**\n\nO AikiHub é desenhado como o piso de uma sala de prática: um chão modular onde cada coisa ocupa um lugar medido. A palha de igusa, em verde-palha com uma trama fina de fios, forma só a moldura (cabeçalho, aberturas de página e faixa de fechamento). O heri, a faixa de tecido índigo quase preto que borda o tatame, marca as bordas longas: a faixa entre moldura e conteúdo, as bordas superior e inferior de cada card e de cada foto. No meio fica a coluna de leitura em washi branco-quente, onde o praticante lê agenda e notícias sem textura nenhuma atrás do texto.\n\nA tipografia é japonesa de ponta a ponta: mincho (Shippori Mincho B1, peso 800) nos títulos e nos números de data, gothic (Zen Kaku Gothic New) em tudo que se lê de verdade, e kanji pincelados (Yuji Boku, num subconjunto próprio) como marcas de seção: 合気道 na abertura, 予定 na agenda, 便り nas notícias, 系譜 nas linhagens. O único acento é o dourado do brocado do heri, escurecido para passar contraste, que aparece como fio: sublinhado de link, anel de foco, ponto do logotipo. A densidade é de agenda, não de vitrine: abertura compacta, cards logo na primeira tela, dados reais (data da coleta, contagens) em linha de texto e não em cartões de estatística.\n\nO mundo substituiu um visual SaaS minimalista anterior (Geist, cinzas neutros, ponto dourado, cartões de estatística, selo \"ao vivo\" pulsante) e recusa também o \"zen\" decorativo: torii, jardim de pedras, partículas douradas.",
+    "keyCharacteristics": [
+      "Moldura em palha de tatame com trama; leitura sempre em washi liso.",
+      "Heri índigo nas bordas longas: faixa de 14px com dois fios dourados, borda de 4px em cards e fotos.",
+      "Mincho 800 nos títulos, gothic no texto, kanji pincelado como marca de seção, nunca como texto.",
+      "Um acento só, o dourado kin, sempre em linha (sublinhado, foco), nunca como área.",
+      "Plano: profundidade por tom e por faixa, sem sombras.",
+      "Card de evento no módulo 2:1 do tatame a partir de 768px."
+    ],
+    "rules": [
+      {
+        "name": "The Fio de Ouro Rule",
+        "body": "O dourado é um fio, não uma área: sublinhado, anel de foco, ponto do logo, fios de ourela. Nenhum botão, fundo ou bloco é dourado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ouro Sobre Claro Rule",
+        "body": "`kin` como texto só sobre washi ou tatami-l. Sobre a palha (tatami) ele cai para 3,8:1, então ali o dourado fica no sublinhado e o texto continua sumi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palha Só na Moldura Rule",
+        "body": "A trama de igusa vive no cabeçalho, nas aberturas de página e na faixa de fechamento. Atrás de texto corrido o fundo é sempre washi ou tatami-l liso.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pincel É Marca Rule",
+        "body": "O kanji pincelado é marca de seção, não texto: sempre `aria-hidden`, sempre ao lado de um título em português em mincho que diz a mesma coisa. Nunca escrever palavras latinas na fonte de pincel, nunca usar o pincel sem o título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dois Japões Rule",
+        "body": "Mincho para o que se reconhece de longe (títulos, números de data, logotipo); gothic para tudo que se lê. Corpo de texto nunca em mincho.",
+        "section": "typography"
+      },
+      {
+        "name": "The Título Sem Sobretítulo Rule",
+        "body": "A abertura de seção é kanji + título, alinhados pela base. Não existe rótulo pequeno acima do título; o kanji ocupa esse lugar.",
+        "section": "typography"
+      },
+      {
+        "name": "The Módulo 2:1 Rule",
+        "body": "O card de evento a partir de 768px tem proporção 2:1, como a esteira de tatame. Conteúdo que não cabe no módulo é resumido (título limitado em linhas, truncamento no rodapé do card), não estica o card.",
+        "section": "layout"
+      },
+      {
+        "name": "The Piso Plano Rule",
+        "body": "Nada flutua sobre o tatame. Sem `box-shadow`, sem `translateY` no hover; um estado se mostra por tom, borda ou cor do texto.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Borda Longa Rule",
+        "body": "Heri marca as bordas longas (superior e inferior); as laterais, quando existem, são fio de palha. Inverter isso desmonta o tatame.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** emoldurar cada página com palha (`tatami` + trama) em cima e fechar a moldura com a faixa heri de 14px antes do conteúdo em washi.",
+      "**Do** abrir cada seção com um kanji pincelado `aria-hidden` (com leitura no `title`) ao lado de um título em mincho 800 em português.",
+      "**Do** usar o módulo para cards e estados vazios: tatame claro, 4px de heri em cima e embaixo, 1px de palha escura nas laterais, cantos vivos, 2:1 a partir de 768px.",
+      "**Do** usar `kin` só como fio (sublinhado, anel de foco de 2px com 3px de afastamento, hover de texto) e só sobre washi ou tatame claro quando for texto.",
+      "**Do** marcar com o selo de idioma todo título ainda não traduzido e colocar `lang` no texto original.",
+      "**Do** mostrar dados reais (data da última coleta, contagens) como linha de texto com links, não como cartões.",
+      "**Do** emoldurar fotos documentais de prática entre bordas de 4px em heri, em escala de cinza que volta à cor no hover.",
+      "**Do** manter alvos de toque de 44px (chips, abas) e 48px (botões) e o foco no contêiner inteiro de cards clicáveis."
+    ],
+    "donts": [
+      "**Don't** usar sombra ou levantar elementos no hover (`box-shadow`, `translateY`); o piso é plano.",
+      "**Don't** preencher áreas de dourado ou usar `kin`/`kin-l` como texto sobre a palha.",
+      "**Don't** colocar a trama de palha atrás de texto corrido.",
+      "**Don't** pôr rótulos pequenos em caixa-alta com espaçamento largo acima dos títulos nem numerar seções; o kanji é a marca da seção.",
+      "**Don't** escrever texto latino na fonte de pincel nem usar o kanji sem o título em português.",
+      "**Don't** voltar ao vocabulário SaaS que este mundo substituiu: cartões de estatística no hero, selo \"ao vivo\" com ponto pulsante, Geist ou cinzas neutros frios.",
+      "**Don't** decorar com o \"zen\" de cartão-postal: torii, jardim de pedras, partículas douradas.",
+      "**Don't** usar cores da paleta padrão do Tailwind fora dos tokens acima."
+    ]
+  }
+}
