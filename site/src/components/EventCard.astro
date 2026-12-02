@@ -11,7 +11,7 @@ const H = `h${headingLevel}`;
 <article class={`evento modulo group relative flex gap-5 sm:gap-6 p-5 sm:p-6 ${cls}`} {...rest}>
   <div class="flex-none w-16 sm:w-20 border-e border-tatami-d pe-4 sm:pe-5">
   <time datetime={v.date.iso} class="block text-center">
-    <span class={`block titulo leading-none tabular-nums ${v.date.days.length > 2 ? 'text-[1.45rem] sm:text-[1.7rem] tracking-[-0.03em]' : 'text-[2rem] sm:text-[2.5rem]'}`}>{v.date.days}</span>
+    <span class={`block titulo leading-none tabular-nums whitespace-nowrap ${v.date.days.length > 2 ? 'text-[1.45rem] sm:text-[1.7rem] tracking-[-0.03em]' : 'text-[2rem] sm:text-[2.5rem]'}`}>{v.date.days}</span>
     <span class="block mt-1.5 text-sm font-bold text-sumi">{v.date.month}</span>
     <span class="block text-xs text-meta tabular-nums">{v.date.year}</span>
   </time>

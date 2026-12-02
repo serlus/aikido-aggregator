@@ -35,6 +35,11 @@ const SOURCE_INSTRUCTOR = {
   bruno_gonzalez_agenda: 'Bruno Gonzalez',
 };
 
+/** Cartaz: URL da fonte, ou miniatura gerada ("cartazes/x.webp") servida
+ *  pelo próprio site — resolvida contra o BASE_URL (GitHub Pages em subpasta). */
+const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
+export const posterUrl = (u) => (!u ? null : /^https?:\/\//.test(u) ? u : BASE + u.replace(/^\//, ''));
+
 /** Fontes cujo título é montado pelo parser (não há título na fonte). */
 const COMPOSED_TITLE_SOURCES = new Set(['bruno_gonzalez_agenda']);
 
@@ -121,7 +126,7 @@ export function eventView(e) {
     lineage: e.lineage ? (LINEAGE_SHORT[e.lineage] ?? e.lineage_name ?? e.lineage) : null,
     place: where.label,
     region: regionGroup(e.region),
-    image: e.image_url ?? null,
+    image: posterUrl(e.image_url),
     online: Boolean(e.online),
     date: dateBlock(e.starts_at, e.ends_at),
     original: showOriginal ? { text: e.title_orig, lang: e.lang } : null,
