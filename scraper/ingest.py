@@ -200,7 +200,10 @@ def upsert_items(conn: sqlite3.Connection, src: dict, items) -> tuple[int, int]:
     return new, updated
 
 
-def ingest_source(conn: sqlite3.Connection, fetcher: Fetcher, src: dict) -> str:
+def ingest_source(conn: sqlite3.Connection, fetcher: Fetcher, src: dict,
+                  force: bool = False) -> str:
+    """force=True reprocessa mesmo sem mudança na fonte (sem ETag/304 e sem
+    o atalho de hash) — usado depois de alterar um parser."""
     sid = src["id"]
     headless = src.get("engine") == "headless"
 
@@ -215,6 +218,8 @@ def ingest_source(conn: sqlite3.Connection, fetcher: Fetcher, src: dict) -> str:
         endpoint = resolve_endpoint(src)
     prev = last_fetch(conn, sid, endpoint)
     prev_hash, etag, last_modified = prev if prev else (None, None, None)
+    if force:
+        etag = last_modified = None
 
     try:
         result = (
@@ -241,7 +246,7 @@ def ingest_source(conn: sqlite3.Connection, fetcher: Fetcher, src: dict) -> str:
     if result.status != 200:
         record_fetch(conn, sid, endpoint, result, error=f"http_{result.status}")
         return f"[{sid}] HTTP {result.status}"
-    if prev_hash is not None and result.content_hash == prev_hash:
+    if not force and prev_hash is not None and result.content_hash == prev_hash:
         record_fetch(conn, sid, endpoint, result, changed=0)
         return f"[{sid}] 200 sem mudança (hash {result.content_hash})"
 
@@ -268,6 +273,8 @@ def main() -> int:
     g.add_argument("--cadence", choices=["daily", "weekly", "biweekly", "monthly"],
                    help="ingerir as fontes desta cadência (usado pelos crons)")
     g.add_argument("--all", action="store_true", help="ingerir todas as fontes ativas")
+    ap.add_argument("--force", action="store_true",
+                    help="reprocessar mesmo sem mudança na fonte (após mudar um parser)")
     args = ap.parse_args()
 
     sources = load_sources()
@@ -285,7 +292,7 @@ def main() -> int:
     failures = 0
     with Fetcher() as fetcher:
         for src in sources:
-            line = ingest_source(conn, fetcher, src)
+            line = ingest_source(conn, fetcher, src, force=args.force)
             print(line)
             if "ERROR" in line:
                 failures += 1

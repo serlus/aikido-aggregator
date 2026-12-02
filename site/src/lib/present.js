@@ -35,6 +35,9 @@ const SOURCE_INSTRUCTOR = {
   bruno_gonzalez_agenda: 'Bruno Gonzalez',
 };
 
+/** Fontes cujo título é montado pelo parser (não há título na fonte). */
+const COMPOSED_TITLE_SOURCES = new Set(['bruno_gonzalez_agenda']);
+
 const LINEAGE_SHORT = {
   tissier_ffaaa: 'Linha Tissier · FFAAA',
   aikikai: 'Aikikai',
@@ -103,7 +106,8 @@ export function eventView(e) {
   const instructor = e.instructor ?? SOURCE_INSTRUCTOR[e.source_id] ?? null;
   const where = place(e.city, e.country);
   const typeLabel = TYPE_LABEL[e.type] ?? 'Evento';
-  const translated = Boolean(e.title_pt);
+  // fontes sem título próprio por evento: o título vem sempre dos dados
+  const translated = Boolean(e.title_pt) && !COMPOSED_TITLE_SOURCES.has(e.source_id);
   const isCity = e.city && !PLACE_AS_COUNTRY[e.city];
   const em = isCity ? `em ${e.city}` : (COUNTRY_PREP[where.country] ?? `em ${where.label}`);
   // Sem tradução, o título vem dos dados estruturados: quem ensina e onde.
