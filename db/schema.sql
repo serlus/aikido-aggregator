@@ -59,7 +59,8 @@ CREATE TABLE IF NOT EXISTS events (         -- extensão de items tipo event/sem
   instructor TEXT,
   lineage    TEXT,
   org_id     TEXT REFERENCES orgs(id),
-  region     TEXT                            -- sul_br | brasil | america_sul | europa | japao | outro (Fase 3, filtro local/remoto)
+  region     TEXT,                           -- sul_br | brasil | america_sul | europa | japao | outro (Fase 3, filtro local/remoto)
+  image_url  TEXT                            -- cartaz publicado pela própria fonte (URL na fonte; nunca copiado)
 );
 CREATE INDEX IF NOT EXISTS idx_events_starts ON events(starts_at);
 

@@ -1,0 +1,121 @@
+{
+ "page": 1,
+ "results_per_page": 100,
+ "results_size": 4,
+ "total_results_size": 4,
+ "total_pages": 1,
+ "results": [
+  {
+   "id": "A1",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "date_debut": "2026-12-05",
+    "date_fin": "2026-12-06",
+    "lieu": "Helsinki Finland 🇫🇮",
+    "affiche": {
+     "dimensions": {
+      "width": 1080,
+      "height": 1350
+     },
+     "alt": null,
+     "copyright": null,
+     "url": "https://images.prismic.io/aikidobrunogonzalez/helsinki.png?auto=format,compress",
+     "id": "helsinki",
+     "edit": {}
+    }
+   }
+  },
+  {
+   "id": "A1en",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "en-gb",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "date_debut": "2026-12-05",
+    "date_fin": "2026-12-06",
+    "lieu": "Helsinki Finland 🇫🇮",
+    "affiche": {
+     "dimensions": {
+      "width": 1080,
+      "height": 1350
+     },
+     "alt": null,
+     "copyright": null,
+     "url": "https://images.prismic.io/aikidobrunogonzalez/helsinki.png?auto=format,compress",
+     "id": "helsinki",
+     "edit": {}
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "date_debut": "2027-05-07",
+    "date_fin": "2027-05-09",
+    "ville": [
+     {
+      "type": "paragraph",
+      "text": "Campinas Brazil 🇧🇷",
+      "spans": []
+     }
+    ],
+    "affiche": {
+     "dimensions": {
+      "width": 1080,
+      "height": 1350
+     },
+     "alt": null,
+     "copyright": null,
+     "url": "https://images.prismic.io/aikidobrunogonzalez/campinas.png?auto=format,compress",
+     "id": "campinas",
+     "edit": {}
+    }
+   }
+  },
+  {
+   "id": "P",
+   "uid": "stages",
+   "type": "stagescustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "titre": [
+     {
+      "type": "heading1",
+      "text": "Stages",
+      "spans": []
+     }
+    ],
+    "stages": [
+     {
+      "debut": "2027-06-05",
+      "fin": "2027-06-06",
+      "lieu": "Glasgow Scotland 🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "affiche": {}
+     },
+     {
+      "debut": "2027-04-04",
+      "fin": null,
+      "lieu": "Rochefort sur mer CID Poitou Charente",
+      "affiche": {}
+     }
+    ],
+    "liens": [
+     {
+      "link_type": "Document",
+      "id": "A1",
+      "type": "stagecustomtype"
+     }
+    ]
+   }
+  }
+ ]
+}

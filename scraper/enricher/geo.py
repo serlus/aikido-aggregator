@@ -20,7 +20,7 @@ CITY_COUNTRY = {
     "florianópolis": "BR", "criciúma": "BR", "blumenau": "BR",
     "joinville": "BR", "itajaí": "BR", "balneário camboriú": "BR",
     "porto alegre": "BR", "viamão": "BR",
-    "buenos aires": "AR", "córdoba": "AR", "santiago": "CL",
+    "buenos aires": "AR", "córdoba": "AR", "santiago": "CL", "campinas": "BR",
 }
 
 # cidades do Sul do Brasil (SC/PR/RS) — filtro "perto de mim"
@@ -37,6 +37,10 @@ COUNTRY_REGION = {
     "FR": "europa", "DE": "europa", "IT": "europa", "BE": "europa",
     "ES": "europa", "CH": "europa", "PT": "europa", "GB": "europa",
     "CZ": "europa", "NL": "europa", "AT": "europa", "PL": "europa", "GR": "europa",
+    "FI": "europa", "LV": "europa", "LT": "europa", "EE": "europa", "SK": "europa",
+    "BG": "europa", "RS": "europa", "HU": "europa", "RO": "europa", "HR": "europa",
+    "SI": "europa", "SE": "europa", "NO": "europa", "DK": "europa", "LU": "europa",
+    "IE": "europa", "IS": "europa",
 }
 
 

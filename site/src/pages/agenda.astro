@@ -2,19 +2,21 @@
 import Base from '../layouts/Base.astro';
 import SectionOpener from '../components/SectionOpener.astro';
 import EventCard from '../components/EventCard.astro';
+import { regionGroup } from '../lib/present.js';
 import Icon from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import { futureEvents, fmtRange, COUNTRY_NAMES } from '../lib/db.js';
 import seiza from '../assets/img/aikido-seiza.jpg';
 
 const events = futureEvents();
-const countries = [...new Set(events.map((e) => e.country).filter(Boolean))].sort();
+const countries = [...new Set(events.map((e) => e.country).filter(Boolean))]
+  .sort((a, b) => (COUNTRY_NAMES[a] ?? a).localeCompare(COUNTRY_NAMES[b] ?? b, 'pt-BR'));
 const lineages = [...new Map(
   events.filter((e) => e.lineage).map((e) => [e.lineage, e.lineage_name ?? e.lineage])
 ).entries()];
 const hasOnline = events.some((e) => e.online);
 
-const hasSul = events.some((e) => e.region === 'brasil');
+const hasSul = events.some((e) => regionGroup(e.region) === 'brasil');
 ---
 <Base title="Agenda — AikiHub">
   <section class="tatami px-5 md:px-10">
@@ -78,7 +80,7 @@ const hasSul = events.some((e) => e.region === 'brasil');
             class="event-card"
             data-country={e.country ?? ''}
             data-lineage={e.lineage ?? ''}
-            data-region={e.region ?? ''}
+            data-region={regionGroup(e.region)}
             data-online={e.online ? '1' : '0'}
           >
             <EventCard event={e} headingLevel={2} class="h-full" />

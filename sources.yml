@@ -84,6 +84,19 @@ sources:
     cadence: weekly
     priority: 1
 
+  - id: bruno_gonzalez_agenda
+    name: Bruno Gonzalez — site oficial (agenda de seminários)
+    url: https://aikido-brunogonzalez.com/stages-aikido-france-internationnal
+    country: FR
+    lang: [fr, en]
+    lineage: tissier_ffaaa
+    engine: prismic    # página montada por JS; dados vêm da API pública do Prismic
+    endpoints:         # — parser parsers/bruno_gonzalez_agenda.py
+      prismic: https://aikidobrunogonzalez.cdn.prismic.io/api/v2
+    prismic_types: [stagecustomtype, stagescustomtype]
+    cadence: weekly
+    priority: 1
+
   # ══════════ BRASIL ══════════
   - id: aikido_parana
     name: Aikido Paraná Brasil

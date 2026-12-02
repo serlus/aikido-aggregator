@@ -4,7 +4,8 @@
 import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
 
-const dbPath = fileURLToPath(new URL('../../../db/aikido.db', import.meta.url));
+// AIKIHUB_DB permite pré-visualizar o site com outro banco (ex.: cópia de teste).
+const dbPath = process.env.AIKIHUB_DB ?? fileURLToPath(new URL('../../../db/aikido.db', import.meta.url));
 const db = new Database(dbPath, { readonly: true, fileMustExist: true });
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun',
@@ -32,13 +33,32 @@ export function fmtRange(start, end) {
 export const COUNTRY_NAMES = {
   BR: 'Brasil', JP: 'Japão', FR: 'França', DE: 'Alemanha', IT: 'Itália',
   BE: 'Bélgica', CZ: 'Tchéquia', AR: 'Argentina', CL: 'Chile', ES: 'Espanha',
-  CH: 'Suíça', PT: 'Portugal', GB: 'Reino Unido',
+  CH: 'Suíça', PT: 'Portugal', GB: 'Reino Unido', FI: 'Finlândia', NL: 'Holanda',
+  BG: 'Bulgária', RS: 'Sérvia', US: 'Estados Unidos', LV: 'Letônia', SK: 'Eslováquia',
+  PL: 'Polônia', AT: 'Áustria', GR: 'Grécia',
 };
 
+// image_url chega com a migração do scraper; até a próxima coleta o banco
+// publicado pode não ter a coluna, e o build não pode quebrar por isso.
+const hasImage = db.prepare('PRAGMA table_info(events)').all().some((c) => c.name === 'image_url');
+
+/** Mesma fonte + mesma data + mesmo local = o mesmo evento (a url pode mudar
+ *  quando um stage ganha link na fonte). Fica a versão mais completa. */
+function dedupeEvents(rows) {
+  const best = new Map();
+  for (const r of rows) {
+    const key = [r.source_id, r.starts_at, (r.city ?? r.country ?? '').toLowerCase()].join('|');
+    const cur = best.get(key);
+    const score = (x) => (x.image_url ? 2 : 0) + (x.url.includes('#') ? 0 : 1) + x.item_id / 1e9;
+    if (!cur || score(r) > score(cur)) best.set(key, r);
+  }
+  return [...best.values()].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+}
+
 export function futureEvents() {
-  return db.prepare(`
+  return dedupeEvents(db.prepare(`
     SELECT e.item_id, e.starts_at, e.ends_at, e.city, e.country, e.region,
-           e.online, e.instructor, e.lineage,
+           e.online, e.instructor, e.lineage, ${hasImage ? 'e.image_url' : 'NULL AS image_url'},
            COALESCE(i.title_pt, i.title) AS title, i.url,
            i.title AS title_orig, i.title_pt, i.lang, i.type,
            s.id AS source_id, s.name AS source_name,
@@ -49,7 +69,7 @@ export function futureEvents() {
     LEFT JOIN lineages l ON l.id = e.lineage
     WHERE COALESCE(e.ends_at, e.starts_at) >= date('now')
     ORDER BY e.starts_at
-  `).all();
+  `).all());
 }
 
 export function news(limit = 120) {

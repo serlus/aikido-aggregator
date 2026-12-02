@@ -34,6 +34,8 @@ def _migrate(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
     if "region" not in cols:
         conn.execute("ALTER TABLE events ADD COLUMN region TEXT")
+    if "image_url" not in cols:
+        conn.execute("ALTER TABLE events ADD COLUMN image_url TEXT")
     org_cols = {r[1] for r in conn.execute("PRAGMA table_info(orgs)")}
     if "instagram" not in org_cols:
         conn.execute("ALTER TABLE orgs ADD COLUMN instagram TEXT")

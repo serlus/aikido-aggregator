@@ -13,6 +13,7 @@ from parsers import generic, rss, wp_json  # noqa: E402
 from parsers import (  # noqa: E402
     aikikai_jp,
     aikikai_jp_agenda,
+    bruno_gonzalez_agenda,
     christian_tissier_agenda,
     febrai,
     iwama_shinshin,
@@ -94,8 +95,10 @@ def test_tissier_agenda():
         fake_result(FIX / "tissier_agenda.html", "https://christiantissier.com/"),
         {"id": "x"}, today=TODAY,
     )
-    by_city = {i.city: i for i in items}
-    assert len(items) == 9                            # dedupe desktop/mobile
+    by_city: dict = {}
+    for i in items:                                   # 1ª ocorrência por cidade (links vêm antes)
+        by_city.setdefault(i.city, i)
+    assert len(items) == 36                           # dedupe desktop/mobile + stages sem link
     ostrava = by_city["Ostrava"]
     assert ostrava.starts_at == "2026-06-27" and ostrava.ends_at == "2026-06-28"
     assert ostrava.country == "CZ"
@@ -108,7 +111,38 @@ def test_tissier_agenda():
     assert by_city["Paris"].city == "Paris"           # "Stage de Ligue" é título
     assert by_city["Louvain la Neuve"].country == "BE"  # <a> com 2 stages, split
     assert all(i.type == "seminar" for i in items)
-    assert len({i.url for i in items}) == 9           # urls únicas p/ dedupe
+    assert len({i.url for i in items}) == 36          # urls únicas p/ dedupe
+    # stages sem link (texto solto em <p>): url = agenda + fragmento estável
+    ravels = by_city["Ravels / Anvers"]
+    assert ravels.url == "https://christiantissier.com/#2027-01-09-ravels-anvers"
+    assert ravels.country == "BE"
+    assert by_city["Pappendal"].starts_at == "2027-05-22"    # "22, 23, mai": vírgula antes do mês
+    assert by_city["Pappendal"].country == "NL"              # "(Hollande)"
+    assert by_city["Belgrade"].country == "RS"               # cidade sem "(País)"
+    assert by_city["Pau"].starts_at == "2026-10-04"          # data futura: mantém o ano corrente
+    belgica = [i for i in items if i.city is None and i.country == "BE"]
+    assert belgica and belgica[0].starts_at == "2027-02-05"  # "Belgique" é país, não cidade
+    # cartaz: link direto para .jpg vira image_url
+    assert by_city["Fareins"].image_url.endswith("Doshu-Moriteru-UESHIBA.jpg")
+    assert by_city["Ostrava"].image_url is None
+
+
+def test_bruno_gonzalez_prismic():
+    items = bruno_gonzalez_agenda.parse(
+        fake_result(FIX / "prismic_bruno_gonzalez.json"), {"id": "bruno_gonzalez_agenda", "country": "FR"})
+    by_city = {i.city: i for i in items}
+    assert len(items) == 4                             # versão en-gb deduplicada
+    hel = by_city["Helsinki"]
+    assert (hel.starts_at, hel.ends_at, hel.country) == ("2026-12-05", "2026-12-06", "FI")
+    assert hel.image_url == "https://images.prismic.io/aikidobrunogonzalez/helsinki.png?auto=format,compress&w=640"
+    assert hel.instructor == "Bruno Gonzalez" and hel.type == "seminar" and hel.lang == "pt"
+    camp = by_city["Campinas"]                         # Rich Text + bandeira
+    assert camp.country == "BR" and camp.starts_at == "2027-05-07"
+    assert by_city["Glasgow"].country == "GB"          # bandeira de subdivisão (Escócia)
+    assert by_city["Glasgow"].image_url is None        # Image vazia
+    roch = by_city["Rochefort sur mer CID Poitou Charente"]   # grupo, sem bandeira
+    assert roch.country == "FR" and roch.ends_at == "2027-04-04"   # país da fonte
+    assert len({i.url for i in items}) == 4
 
 
 def test_iwama():
@@ -161,7 +195,7 @@ def test_minas_calendario():
 
 TESTS = [
     test_wp_json, test_rss_japones, test_wp_json_erro_api, test_generic_html,
-    test_aikikai_news, test_aikikai_agenda, test_tissier_agenda,
+    test_aikikai_news, test_aikikai_agenda, test_tissier_agenda, test_bruno_gonzalez_prismic,
     test_iwama, test_febrai, test_yoshinkan, test_minas_calendario,
 ]
 

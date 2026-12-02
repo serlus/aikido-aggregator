@@ -4,16 +4,17 @@ import SectionOpener from '../components/SectionOpener.astro';
 import EventCard from '../components/EventCard.astro';
 import Icon from '../components/Icon.astro';
 import { futureEvents, news, stats, fmtDate, COUNTRY_NAMES } from '../lib/db.js';
-import { sourceShort, isAdminNews, REGION_PREP, REGION_LABEL, REGION_ORDER, LANG_LABEL, LANG_ATTR } from '../lib/present.js';
+import { sourceShort, isAdminNews, regionGroup, REGION_PREP, REGION_LABEL, REGION_ORDER, LANG_LABEL, LANG_ATTR } from '../lib/present.js';
 
 const st = stats();
 const events = futureEvents();
 const VISIBLE = 6;
-const latest = news(40).filter((n) => !isAdminNews(n)).slice(0, 6);
+// eventos e seminários já têm a seção própria acima
+const latest = news(120).filter((n) => n.type === 'news' && !isAdminNews(n)).slice(0, 6);
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const u = (p) => base + p.replace(/^\//, '');
 
-const countByRegion = Object.fromEntries(REGION_ORDER.map((r) => [r, events.filter((e) => e.region === r).length]));
+const countByRegion = Object.fromEntries(REGION_ORDER.map((r) => [r, events.filter((e) => regionGroup(e.region) === r).length]));
 // O Brasil sempre aparece (mesmo com 0); as outras regiões só quando há eventos.
 const regionTabs = REGION_ORDER.filter((r) => r === 'brasil' || countByRegion[r] > 0);
 const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title=' + encodeURIComponent('Sugestão de fonte: ');
@@ -61,7 +62,7 @@ const suggestUrl = 'https://github.com/serlus/aikido-aggregator/issues/new?title
       ) : (
         <ul class="grid grid-cols-1 md:grid-cols-2 gap-5" id="lista-eventos" aria-live="polite">
           {events.map((e, i) => (
-            <li data-region={e.region ?? ''} class={i >= VISIBLE ? 'is-extra' : ''}>
+            <li data-region={regionGroup(e.region)} class={i >= VISIBLE ? 'is-extra' : ''}>
               <EventCard event={e} class="h-full" />
             </li>
           ))}

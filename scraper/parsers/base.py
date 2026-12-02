@@ -28,4 +28,5 @@ class Item:
     country: str | None = None
     instructor: str | None = None
     online: int = 0
+    image_url: str | None = None      # cartaz/miniatura publicado pela fonte
     extra: dict = field(default_factory=dict)
