@@ -131,7 +131,7 @@ def test_bruno_gonzalez_prismic():
     items = bruno_gonzalez_agenda.parse(
         fake_result(FIX / "prismic_bruno_gonzalez.json"), {"id": "bruno_gonzalez_agenda", "country": "FR"})
     by_city = {i.city: i for i in items}
-    assert len(items) == 4                             # versão en-gb deduplicada
+    assert len(items) == 6                             # versão en-gb deduplicada, cancelado fora
     hel = by_city["Helsinki"]
     assert (hel.starts_at, hel.ends_at, hel.country) == ("2026-12-05", "2026-12-06", "FI")
     assert hel.image_url == "https://images.prismic.io/aikidobrunogonzalez/helsinki.png?auto=format,compress&w=640"
@@ -142,7 +142,13 @@ def test_bruno_gonzalez_prismic():
     assert by_city["Glasgow"].image_url is None        # Image vazia
     roch = by_city["Rochefort sur mer CID Poitou Charente"]   # grupo, sem bandeira
     assert roch.country == "FR" and roch.ends_at == "2027-04-04"   # país da fonte
-    assert len({i.url for i in items}) == 4
+    assert len({i.url for i in items}) == 6
+    # schema real (2026-12): affiche é Link p/ mídia; URL vem com query duplicada
+    bonn = by_city["Bonn"]
+    assert bonn.image_url == "https://images.prismic.io/aikidobrunogonzalez/bonn.jpeg?auto=format,compress&w=640"
+    assert bonn.country == "DE"
+    assert by_city["Paris"].image_url is None          # Link Web não é cartaz
+    assert "Annulé" not in by_city                     # canceled: true
 
 
 def test_iwama():

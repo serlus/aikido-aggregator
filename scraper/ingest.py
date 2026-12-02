@@ -22,7 +22,7 @@ import hashlib
 import json
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
@@ -90,9 +90,15 @@ def resolve_prismic(fetcher: Fetcher, src: dict) -> str:
     if not master:
         raise RuntimeError("prismic api sem ref master")
     types = ",".join(f'"{t}"' for t in src.get("prismic_types") or [])
-    q = quote(f"[[any(document.type,[{types}])]]")
-    return (f"{api}/documents/search?ref={master}&q={q}"
-            f"&pageSize={PRISMIC_PAGE_SIZE}&lang=*")
+    # predicados extras de sources.yml; {since} = hoje - 30 dias, para não
+    # trazer o histórico inteiro (o site real guarda seminários desde 2024)
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    extra = "".join(p.replace("{since}", since) for p in src.get("prismic_predicates") or [])
+    q = quote(f"[[any(document.type,[{types}])]{extra}]")
+    url = f"{api}/documents/search?ref={master}&q={q}&pageSize={PRISMIC_PAGE_SIZE}&lang=*"
+    if src.get("prismic_orderings"):
+        url += "&orderings=" + quote(src["prismic_orderings"])
+    return url
 
 
 def last_fetch(conn: sqlite3.Connection, source_id: str, endpoint: str) -> tuple | None:

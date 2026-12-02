@@ -43,3 +43,14 @@ def test_resolve_prismic_without_master_fails():
         assert "master" in str(e)
     else:
         raise AssertionError("deveria falhar sem ref master")
+
+
+def test_resolve_prismic_predicates_and_orderings():
+    src = dict(SRC, prismic_types=["stagecustomtype"],
+               prismic_predicates=['[date.after(my.stagecustomtype.datedebut,"{since}")]'],
+               prismic_orderings="[my.stagecustomtype.datedebut]")
+    f = FakeFetcher({"refs": [{"ref": "m", "isMasterRef": True}]})
+    url = unquote(ingest.resolve_prismic(f, src))
+    assert '[[any(document.type,["stagecustomtype"])][date.after(my.stagecustomtype.datedebut,"20' in url
+    assert "{since}" not in url
+    assert url.endswith("&orderings=[my.stagecustomtype.datedebut]")
