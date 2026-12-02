@@ -7,7 +7,9 @@ requires-python = ">=3.11"
 dependencies = [
     "anthropic>=0.90",
     "httpx>=0.27",
+    "pillow>=13.0.0",
     "playwright>=1.49",
+    "pypdfium2>=5.15.2",
     "pyyaml>=6.0",
     "selectolax>=0.3",
 ]
