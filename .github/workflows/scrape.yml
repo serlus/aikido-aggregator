@@ -18,6 +18,10 @@ on:
       source:
         description: "id de uma fonte específica (ignora cadence)"
         required: false
+      force:
+        description: "reprocessar mesmo sem mudança na fonte (após mudar um parser)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,7 +50,9 @@ jobs:
         id: args
         run: |
           if [ -n "${{ inputs.source }}" ]; then
-            echo "flags=--source ${{ inputs.source }}" >> "$GITHUB_OUTPUT"
+            force=""
+            if [ "${{ inputs.force }}" = "true" ]; then force=" --force"; fi
+            echo "flags=--source ${{ inputs.source }}$force" >> "$GITHUB_OUTPUT"
           else
             case "${{ github.event.schedule }}" in
               "0 10 * * 1")    cadence=weekly ;;
