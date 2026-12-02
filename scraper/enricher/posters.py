@@ -11,10 +11,16 @@ cartaz em PDF. O navegador não exibe PDF como <img>, então este passo:
   4. grava events.image_url = "cartazes/<arquivo>" (caminho relativo ao
      site; o card resolve contra o BASE_URL);
   5. apaga miniaturas que nenhum evento usa mais (cartaz trocado na fonte).
+
+Um PDF pode estar ligado, na fonte, a estágios em locais diferentes (na
+agenda do Tissier, "Belgique" e "Suisse" ficam dentro do link do PDF de
+Vincennes). O cartaz vai só para os eventos do local predominante daquele
+PDF; os demais ficam sem cartaz.
 """
 from __future__ import annotations
 
 import hashlib
+from collections import Counter
 import io
 import re
 import sqlite3
@@ -50,20 +56,32 @@ def render_first_page(pdf: bytes, width: int = WIDTH) -> bytes:
     return buf.getvalue()
 
 
-def pending(conn: sqlite3.Connection) -> dict[str, list[int]]:
-    """PDF -> item_ids de eventos futuros sem cartaz da fonte."""
+def _place_key(city, country) -> str:
+    return (city or country or "").strip().lower()
+
+
+def pending(conn: sqlite3.Connection) -> dict[str, list[tuple[int, str]]]:
+    """PDF -> [(item_id, local)] de eventos futuros sem cartaz da fonte."""
     rows = conn.execute(
-        "SELECT e.item_id, i.url, e.image_url FROM events e JOIN items i ON i.id = e.item_id "
+        "SELECT e.item_id, i.url, e.image_url, e.city, e.country FROM events e "
+        "JOIN items i ON i.id = e.item_id "
         "WHERE COALESCE(e.ends_at, e.starts_at) >= date('now')"
     ).fetchall()
-    out: dict[str, list[int]] = {}
-    for item_id, url, image in rows:
+    out: dict[str, list[tuple[int, str]]] = {}
+    for item_id, url, image, city, country in rows:
         if not url or not _PDF_RE.search(url):
             continue
         if image and not image.startswith(PREFIX):   # cartaz publicado pela fonte
             continue
-        out.setdefault(_pdf_base(url), []).append(item_id)
+        out.setdefault(_pdf_base(url), []).append((item_id, _place_key(city, country)))
     return out
+
+
+def split_by_place(events: list[tuple[int, str]]) -> tuple[list[int], list[int]]:
+    """(recebem o cartaz, ficam sem) — local predominante do PDF ganha;
+    empate fica com o local que aparece primeiro."""
+    top = Counter(p for _, p in events).most_common(1)[0][0]
+    return ([i for i, p in events if p == top], [i for i, p in events if p != top])
 
 
 def cleanup(conn: sqlite3.Connection, out_dir: Path = OUT_DIR) -> int:
@@ -83,7 +101,12 @@ def render_pending(conn: sqlite3.Connection, fetcher, out_dir: Path = OUT_DIR) -
     groups = pending(conn)
     stats["pdfs"] = len(groups)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for pdf_url, item_ids in groups.items():
+    for pdf_url, events in groups.items():
+        item_ids, others = split_by_place(events)
+        if others:   # PDF de outro local: tira cartaz gerado que já estivesse lá
+            conn.executemany(
+                "UPDATE events SET image_url=NULL WHERE item_id=? AND image_url LIKE ?",
+                [(i, PREFIX + "%") for i in others])
         try:
             res = fetcher.fetch(pdf_url)
             body = res.body

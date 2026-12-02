@@ -31,18 +31,21 @@ def db():
     conn = sqlite3.connect(":memory:")
     conn.executescript("""
       CREATE TABLE items (id INTEGER PRIMARY KEY, url TEXT);
-      CREATE TABLE events (item_id INTEGER PRIMARY KEY, starts_at TEXT, ends_at TEXT, image_url TEXT);
+      CREATE TABLE events (item_id INTEGER PRIMARY KEY, starts_at TEXT, ends_at TEXT,
+                           image_url TEXT, city TEXT, country TEXT);
     """)
     rows = [
-        (1, "https://ex.com/Stage-Vincennes.pdf", None),
-        (2, "https://ex.com/Stage-Vincennes.pdf#1", None),        # mesmo PDF, outra data
-        (3, "https://ex.com/Stage-Paques.pdf", "https://ex.com/push.jpg"),  # cartaz da fonte
-        (4, "https://ex.com/page.html", None),                     # não é PDF
-        (5, "https://ex.com/sumiu.pdf", None),                     # 404
+        (1, "https://ex.com/Stage-Vincennes.pdf", None, "Paris Vincennes", "FR"),
+        (2, "https://ex.com/Stage-Vincennes.pdf#1", None, "Paris Vincennes", "FR"),  # outra data
+        (3, "https://ex.com/Stage-Paques.pdf", "https://ex.com/push.jpg", "Paris", "FR"),  # cartaz da fonte
+        (4, "https://ex.com/page.html", None, "Lyon", "FR"),                    # não é PDF
+        (5, "https://ex.com/sumiu.pdf", None, "Nice", "FR"),                     # 404
+        (6, "https://ex.com/Stage-Vincennes.pdf#2", None, None, "CH"),          # link errado na fonte
     ]
-    for i, url, img in rows:
+    for i, url, img, city, country in rows:
         conn.execute("INSERT INTO items VALUES (?,?)", (i, url))
-        conn.execute("INSERT INTO events VALUES (?, date('now','+10 day'), NULL, ?)", (i, img))
+        conn.execute("INSERT INTO events VALUES (?, date('now','+10 day'), NULL, ?, ?, ?)",
+                     (i, img, city, country))
     return conn
 
 
@@ -63,6 +66,14 @@ def test_render_pending_groups_and_skips(tmp_path):
     assert imgs[1] == imgs[2] and imgs[1].startswith("cartazes/") and imgs[1].endswith(".webp")
     assert (tmp_path / imgs[1].removeprefix("cartazes/")).exists()
     assert imgs[3] == "https://ex.com/push.jpg" and imgs[4] is None and imgs[5] is None
+    assert imgs[6] is None                    # Suíça não herda o cartaz de Vincennes
+
+
+def test_minority_place_loses_previous_generated_poster(tmp_path):
+    conn = db()
+    conn.execute("UPDATE events SET image_url='cartazes/velho.webp' WHERE item_id=6")
+    posters.render_pending(conn, FakeFetcher({"https://ex.com/Stage-Vincennes.pdf": make_pdf("olive")}), out_dir=tmp_path)
+    assert conn.execute("SELECT image_url FROM events WHERE item_id=6").fetchone()[0] is None
 
 
 def test_new_pdf_replaces_and_cleans_old_thumbnail(tmp_path):
