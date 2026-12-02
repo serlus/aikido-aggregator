@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Eyebrow from '../components/Eyebrow.astro';
+import SectionOpener from '../components/SectionOpener.astro';
 import Icon from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import { directory, COUNTRY_NAMES } from '../lib/db.js';
@@ -19,53 +19,52 @@ function walk(l, depth) {
 roots.filter((r) => r !== ueshiba).forEach((r) => walk(r, 0));
 
 const KIND = {
-  hombu: ['Hombu', 'bg-purple-50 text-purple-600 border-purple-100'],
-  federation: ['Federação', 'bg-blue-50 text-blue-600 border-blue-100'],
-  confederation: ['Confederação', 'bg-blue-50 text-blue-600 border-blue-100'],
-  institute: ['Instituto', 'bg-emerald-50 text-emerald-700 border-emerald-100'],
-  dojo: ['Dojo', 'bg-neutral-100 text-neutral-600 border-neutral-200'],
-  dojo_hq: ['Dojo sede', 'bg-neutral-100 text-neutral-600 border-neutral-200'],
-  media: ['Mídia', 'bg-amber-50 text-amber-700 border-amber-100'],
-  instructor: ['Instrutor', 'bg-purple-50 text-purple-600 border-purple-100'],
+  hombu: ['Hombu', 'bg-tatami-l text-oliva border-tatami-d'],
+  federation: ['Federação', 'bg-tatami-l text-oliva border-tatami-d'],
+  confederation: ['Confederação', 'bg-tatami-l text-oliva border-tatami-d'],
+  institute: ['Instituto', 'bg-tatami-l text-oliva border-tatami-d'],
+  dojo: ['Dojo', 'bg-tatami-l text-oliva border-tatami-d'],
+  dojo_hq: ['Dojo sede', 'bg-tatami-l text-oliva border-tatami-d'],
+  media: ['Mídia', 'bg-tatami-l text-oliva border-tatami-d'],
+  instructor: ['Instrutor', 'bg-tatami-l text-oliva border-tatami-d'],
 };
 ---
 <Base title="Diretório — AikiHub">
-  <section class="w-full bg-white py-24 px-6 md:px-12">
-    <div class="max-w-7xl mx-auto">
-      <Eyebrow label="Diretório — linhagens e organizações" />
-      <div class="grid grid-cols-[1fr_auto] gap-6 md:gap-12 items-end mb-16">
-        <div>
-          <h1 class="text-4xl md:text-6xl font-semibold tracking-tighter text-neutral-900 mb-4 leading-[0.9]">Diretório</h1>
-          <p class="text-base sm:text-lg text-neutral-500 font-mono max-w-2xl">
-            A genealogia técnica do aikido — do Fundador às federações e dojos de hoje —
-            mapeada a partir da pesquisa do projeto.
-          </p>
-        </div>
-        <figure class="group w-24 sm:w-32 md:w-44">
-          <div class="rounded-2xl overflow-hidden border border-neutral-200">
-            <Picture
-              src={osensei}
-              formats={['avif', 'webp']}
-              widths={[176, 352]}
-              sizes="(min-width: 768px) 176px, 128px"
-              quality={70}
-              alt="Morihei Ueshiba, fundador do aikido, em retrato de 1939"
-              class="w-full h-auto"
-            />
-          </div>
-          <figcaption class="text-[10px] text-neutral-400 font-mono mt-2 leading-snug">
-            Morihei Ueshiba, o Fundador — 1939
-          </figcaption>
-        </figure>
+  <section class="tatami px-5 md:px-10">
+    <div class="max-w-6xl mx-auto py-10 md:py-12 grid grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
+      <div>
+        <SectionOpener kanji="系譜" leitura="系譜 — keifu, linhagem" title="Diretório" level={1} size="lg" />
+        <p class="-mt-3 text-[1.05rem] sm:text-lg text-oliva max-w-[60ch]">
+          A genealogia técnica do aikido, do Fundador às federações e dojos de hoje, mapeada a partir da pesquisa do projeto.
+        </p>
       </div>
+      <figure class="w-24 sm:w-32 md:w-40">
+        <div class="overflow-hidden border-y-4 border-heri">
+          <Picture
+            src={osensei}
+            formats={['avif', 'webp']}
+            widths={[176, 352]}
+            sizes="(min-width: 768px) 160px, 128px"
+            quality={70}
+            alt="Morihei Ueshiba, fundador do aikido, em retrato de 1939"
+            class="w-full h-auto"
+          />
+        </div>
+        <figcaption class="text-xs text-oliva mt-2 leading-snug">Morihei Ueshiba, o Fundador (1939)</figcaption>
+      </figure>
+    </div>
+    <div class="heri -mx-5 md:-mx-10" aria-hidden="true"></div>
+  </section>
 
+  <section class="px-5 md:px-10 pt-10 pb-16">
+    <div class="max-w-6xl mx-auto">
       {ordered.map((l) => (
-        <div class={`mb-14 ${l.depth > 0 ? 'md:ml-10 md:pl-8 md:border-l md:border-neutral-200' : ''}`}>
+        <div class={`mb-14 ${l.depth > 0 ? 'md:ml-10 md:pl-8 md:border-l md:border-tatami-d' : ''}`}>
           <div class="flex items-baseline gap-4 flex-wrap mb-1">
-            <h2 class={`font-semibold tracking-tight text-neutral-900 ${l.depth === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{l.name}</h2>
-            {l.founder && <span class="text-sm text-neutral-500 font-mono">{l.founder}</span>}
+            <h2 class={`titulo text-sumi ${l.depth === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{l.name}</h2>
+            {l.founder && <span class="text-sm text-meta">{l.founder}</span>}
           </div>
-          {l.notes && <p class="text-sm text-neutral-500 font-mono mb-6 max-w-2xl">{l.notes}</p>}
+          {l.notes && <p class="text-[0.98rem] text-sumi-2 mb-6 max-w-[68ch]">{l.notes}</p>}
 
           {l.orgs.length > 0 && (
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
@@ -73,32 +72,32 @@ const KIND = {
                 const [kindLabel, kindCls] = KIND[o.kind] ?? KIND.dojo;
                 const hasLinks = o.url || o.instagram;
                 return (
-                  <div class={`group bg-white border border-neutral-200 rounded-2xl p-5 transition-all duration-300 ${hasLinks ? 'hover:shadow-xl hover:-translate-y-1' : ''}`}>
+                  <div class={`group bg-washi border border-tatami-d rounded-md p-5 transition-all duration-300 ${hasLinks ? 'hover:shadow-xl hover:-translate-y-1' : ''}`}>
                     <div class="flex items-start justify-between gap-2 mb-3">
-                      <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium font-mono border ${kindCls}`}>{kindLabel}</span>
+                      <span class={`inline-flex items-center px-3 py-1 rounded text-xs font-bold border ${kindCls}`}>{kindLabel}</span>
                       <div class="flex items-center gap-2.5">
                         {o.instagram && (
-                          <a href={`https://www.instagram.com/${o.instagram}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${o.name}`} class="text-neutral-300 hover:text-neutral-900 transition-colors p-0.5">
+                          <a href={`https://www.instagram.com/${o.instagram}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${o.name}`} class="text-oliva hover:text-sumi transition-colors p-0.5">
                             <Icon name="instagram" class="w-4 h-4" />
                           </a>
                         )}
                         {o.url && (
-                          <a href={o.url} target="_blank" rel="noopener" aria-label={`Site de ${o.name}`} class="text-neutral-300 hover:text-neutral-900 transition-colors p-0.5">
+                          <a href={o.url} target="_blank" rel="noopener" aria-label={`Site de ${o.name}`} class="text-oliva hover:text-sumi transition-colors p-0.5">
                             <Icon name="arrow-up-right" class="w-4 h-4" />
                           </a>
                         )}
                       </div>
                     </div>
-                    <div class="text-sm font-semibold text-neutral-900 leading-snug mb-2">
+                    <div class="text-base font-bold text-sumi leading-snug mb-2">
                       {o.url
-                        ? <a href={o.url} target="_blank" rel="noopener" class="hover:text-blue-600 transition-colors">{o.name}</a>
+                        ? <a href={o.url} target="_blank" rel="noopener" class="hover:text-kin transition-colors">{o.name}<span class="sr-only"> (abre em nova aba)</span></a>
                         : o.name}
                     </div>
-                    <div class="text-xs text-neutral-500 font-mono inline-flex items-center gap-1.5">
+                    <div class="text-xs text-meta inline-flex items-center gap-1.5">
                       <Icon name="map-pin" class="w-3 h-3" />
                       {[o.city, o.state, COUNTRY_NAMES[o.country] ?? o.country].filter(Boolean).join(' · ')}
                     </div>
-                    {o.notes && <p class="text-xs text-neutral-400 font-mono mt-3 leading-relaxed">{o.notes}</p>}
+                    {o.notes && <p class="text-xs text-meta mt-3 leading-relaxed">{o.notes}</p>}
                   </div>
                 );
               })}

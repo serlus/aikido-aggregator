@@ -40,7 +40,8 @@ export function futureEvents() {
     SELECT e.item_id, e.starts_at, e.ends_at, e.city, e.country, e.region,
            e.online, e.instructor, e.lineage,
            COALESCE(i.title_pt, i.title) AS title, i.url,
-           s.name AS source_name,
+           i.title AS title_orig, i.title_pt, i.lang, i.type,
+           s.id AS source_id, s.name AS source_name,
            l.name AS lineage_name
     FROM events e
     JOIN items i   ON i.id = e.item_id
@@ -54,7 +55,8 @@ export function futureEvents() {
 export function news(limit = 120) {
   return db.prepare(`
     SELECT i.id, i.type, COALESCE(i.title_pt, i.title) AS title,
-           i.summary_pt, i.url, i.lang,
+           i.summary_pt, i.url, i.lang, i.title AS title_orig,
+           (i.title_pt IS NOT NULL AND i.title_pt != '') AS translated,
            COALESCE(i.published_at, i.discovered_at) AS published_at,
            s.name AS source_name, s.country AS source_country
     FROM items i
@@ -117,5 +119,7 @@ export function stats() {
     countries: q('SELECT COUNT(DISTINCT country) n FROM sources WHERE active=1'),
     orgs: q('SELECT COUNT(*) n FROM orgs'),
     lastUpdate: db.prepare('SELECT MAX(fetched_at) t FROM fetches').get().t,
+    titles: q("SELECT COUNT(*) n FROM items WHERE title IS NOT NULL"),
+    titlesPt: q("SELECT COUNT(*) n FROM items WHERE title IS NOT NULL AND title_pt IS NOT NULL AND title_pt != ''"),
   };
 }

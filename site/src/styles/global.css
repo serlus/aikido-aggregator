@@ -1,54 +1,165 @@
 @import "tailwindcss";
 
-/* Tokens do design system (design-system.html) */
+/* Fontes auto-hospedadas (Fontsource, OFL). Só os recortes latinos são
+   carregados; os kanji de marca vêm de um subconjunto próprio da Yuji Boku. */
+@import "@fontsource/shippori-mincho-b1/latin-700.css";
+@import "@fontsource/shippori-mincho-b1/latin-ext-700.css";
+@import "@fontsource/shippori-mincho-b1/latin-800.css";
+@import "@fontsource/shippori-mincho-b1/latin-ext-800.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-400.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-ext-400.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-500.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-ext-500.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-700.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-ext-700.css";
+
+@font-face {
+  font-family: "Yuji Boku Marcas";
+  src: url("../assets/fonts/yuji-boku-marcas.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Mundo: o tatame do dojo.
+   igusa (palha) na moldura, heri (faixa da borda) em índigo quase preto,
+   washi na coluna de leitura, kin (brocado do heri) como acento único. */
 @theme {
-  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-gold: #d4af37;
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-brush: "Yuji Boku Marcas", "Shippori Mincho B1", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-washi: #f5f5f0;
+  --color-sumi: #1b1d1a;
+  --color-sumi-2: #4b4d45;
+  --color-meta: #5c5e54;
+  --color-tatami: #d3d0a4;
+  --color-tatami-l: #ecead3;
+  --color-tatami-d: #a9a56e;
+  --color-oliva: #45452b;
+  --color-heri: #1e2433;
+  --color-kin: #7d5e10;
+  --color-kin-l: #c9a13b;
+  /* compatibilidade com a marca antiga (ponto dourado do logo) */
+  --color-gold: #c9a13b;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-washi);
+  color: var(--color-sumi);
+  font-feature-settings: "palt" 0;
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #f5f5f5; }
-::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+::selection { background: var(--color-tatami); color: var(--color-sumi); }
 
-/* Micro-interações do design system: reveal on scroll.
-   Só esconde quando há JS (html.js) — sem JS o conteúdo fica visível. */
+:focus-visible {
+  outline: 2px solid var(--color-kin);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-tatami-l); }
+::-webkit-scrollbar-thumb { background: var(--color-tatami-d); border-radius: 5px; border: 2px solid var(--color-tatami-l); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-oliva); }
+html { scrollbar-color: var(--color-tatami-d) var(--color-tatami-l); }
+
+/* Assinatura do mundo -------------------------------------------------- */
+
+/* Trama de igusa: fios de palha finos e irregulares, só na moldura. */
+.tatami {
+  background-color: var(--color-tatami);
+  background-image:
+    repeating-linear-gradient(0deg,
+      rgb(69 69 43 / 0.07) 0 1px,
+      transparent 1px 3px,
+      rgb(255 255 240 / 0.10) 3px 4px,
+      transparent 4px 6px);
+}
+
+/* Heri: faixa de tecido índigo com fio de brocado dourado. */
+.heri {
+  height: 10px;
+  background:
+    linear-gradient(var(--color-heri) 0 4px, transparent 4px 6px, var(--color-heri) 6px 10px),
+    repeating-linear-gradient(90deg, var(--color-kin-l) 0 6px, var(--color-heri) 6px 14px);
+}
+
+/* Marca pincelada (kanji de seção) */
+.marca {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-sumi);
+}
+.marca-v { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.04em; }
+
+/* Títulos */
+.titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p, li { text-wrap: pretty; }
+
+/* Módulo de tatame para cards: bordas longas em heri, lados em palha. */
+.modulo {
+  background: var(--color-tatami-l);
+  border-block: 4px solid var(--color-heri);
+  border-inline: 1px solid var(--color-tatami-d);
+}
+
+/* Link "sobe a esteira": sublinhado dourado que cresce */
+.link-kin {
+  color: var(--color-sumi);
+  text-decoration: underline;
+  text-decoration-color: var(--color-kin-l);
+  text-decoration-thickness: 2px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.link-kin:hover { color: var(--color-kin); text-decoration-color: var(--color-kin); }
+
+/* Selo de idioma original (FR, EN, JA...) */
+.selo-lang {
+  display: inline-flex; align-items: center;
+  padding: 0 0.35em; margin-inline-end: 0.4em;
+  border: 1px solid var(--color-tatami-d);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: max(0.75rem, 0.7em); font-weight: 700; letter-spacing: 0.04em;
+  line-height: 1.5; vertical-align: 0.12em;
+  color: var(--color-oliva);
+  background: var(--color-washi);
+}
+
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Reveal on scroll: só esconde quando há JS (html.js). */
 html.js .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(12px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-html.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
+html.js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Grayscale reveal (imagens editoriais) */
-.img-reveal {
-  filter: grayscale(0.85) contrast(1.02);
-  transition: filter 0.5s ease;
-}
-.img-reveal:hover,
-a:hover .img-reveal,
-.group:hover .img-reveal {
-  filter: grayscale(0);
-}
+.img-reveal { filter: grayscale(0.85) contrast(1.02); transition: filter 0.5s ease; }
+.img-reveal:hover, a:hover .img-reveal, .group:hover .img-reveal { filter: grayscale(0); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html.js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
   .img-reveal { transition: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
