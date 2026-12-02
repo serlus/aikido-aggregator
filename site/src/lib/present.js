@@ -1,0 +1,107 @@
+/**
+ * Camada de apresentação: transforma linhas do banco no que o card mostra.
+ * Nada aqui inventa fato: só reorganiza, traduz rótulos e sinaliza idioma.
+ */
+import { COUNTRY_NAMES } from './db.js';
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun',
+               'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+export const TYPE_LABEL = { seminar: 'Seminário', event: 'Evento' };
+
+export const LANG_LABEL = { fr: 'FR', en: 'EN', ja: 'JA', es: 'ES', de: 'DE', pt: 'PT' };
+/** código BCP-47 para o atributo lang do título original */
+export const LANG_ATTR = { fr: 'fr', en: 'en', ja: 'ja', es: 'es', de: 'de', pt: 'pt-BR' };
+
+export const REGION_LABEL = {
+  brasil: 'Brasil',
+  america_sul: 'América do Sul',
+  japao: 'Japão',
+  europa: 'Europa',
+};
+export const REGION_PREP = { brasil: 'no Brasil', america_sul: 'na América do Sul', japao: 'no Japão', europa: 'na Europa' };
+/** ordem das abas de região: o Brasil sempre aparece, mesmo vazio */
+export const REGION_ORDER = ['brasil', 'america_sul', 'japao', 'europa'];
+
+/**
+ * Fontes que são a agenda pessoal de um instrutor: todo evento delas é dele.
+ * Só entra aqui fonte cujo nome já declara isso.
+ */
+const SOURCE_INSTRUCTOR = {
+  christian_tissier_agenda: 'Christian Tissier',
+};
+
+const LINEAGE_SHORT = {
+  tissier_ffaaa: 'Linha Tissier · FFAAA',
+  aikikai: 'Aikikai',
+};
+
+/** Correções de exibição para "cidades" que na verdade são países. */
+const PLACE_AS_COUNTRY = { Suisse: 'CH', Belgique: 'BE', Italie: 'IT', Espagne: 'ES' };
+
+/** Preposição + artigo para países ("na Suíça", "no Japão"). */
+const COUNTRY_PREP = {
+  CH: 'na Suíça', BE: 'na Bélgica', IT: 'na Itália', ES: 'na Espanha', FR: 'na França',
+  DE: 'na Alemanha', JP: 'no Japão', BR: 'no Brasil', AR: 'na Argentina', CL: 'no Chile',
+  PT: 'em Portugal', GB: 'no Reino Unido', CZ: 'na Tchéquia',
+};
+
+function parts(iso) {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return { y, m, d };
+}
+
+/** Bloco de data do card: dia(s) grande, mês e ano pequenos. */
+export function dateBlock(start, end) {
+  const s = parts(start);
+  const e = end ? parts(end) : s;
+  const sameDay = s.y === e.y && s.m === e.m && s.d === e.d;
+  const sameMonth = s.y === e.y && s.m === e.m;
+  return {
+    days: sameDay ? String(s.d) : sameMonth ? `${s.d}–${e.d}` : `${s.d}`,
+    month: sameMonth ? MESES[s.m - 1] : `${MESES[s.m - 1]} – ${e.d} ${MESES[e.m - 1]}`,
+    year: String(s.y),
+    iso: start.slice(0, 10),
+  };
+}
+
+/** "Paris Vincennes, França" — sem repetir país nem chamar país de cidade. */
+export function place(city, country) {
+  const fixed = city && PLACE_AS_COUNTRY[city];
+  const c = fixed ?? country;
+  const countryName = COUNTRY_NAMES[c] ?? c;
+  if (!city || fixed) return { label: countryName, country: c };
+  return { label: [city, countryName].filter(Boolean).join(', '), country: c };
+}
+
+/** "Christian Tissier — site oficial (agenda...)" -> "Christian Tissier" */
+export const sourceShort = (name) => (name ?? '').split(/\s+[—–]\s+/)[0];
+
+/** Tudo que o card de evento mostra. */
+export function eventView(e) {
+  const instructor = e.instructor ?? SOURCE_INSTRUCTOR[e.source_id] ?? null;
+  const where = place(e.city, e.country);
+  const typeLabel = TYPE_LABEL[e.type] ?? 'Evento';
+  const translated = Boolean(e.title_pt);
+  const isCity = e.city && !PLACE_AS_COUNTRY[e.city];
+  const em = isCity ? `em ${e.city}` : (COUNTRY_PREP[where.country] ?? `em ${where.label}`);
+  const title = translated ? e.title_pt : `${typeLabel} ${em}`;
+  const showOriginal = !translated && e.lang && e.lang !== 'pt' && e.title_orig;
+  return {
+    title,
+    typeLabel,
+    instructor,
+    lineage: e.lineage ? (LINEAGE_SHORT[e.lineage] ?? e.lineage_name ?? e.lineage) : null,
+    place: where.label,
+    region: e.region ?? '',
+    online: Boolean(e.online),
+    date: dateBlock(e.starts_at, e.ends_at),
+    original: showOriginal ? { text: e.title_orig, lang: e.lang } : null,
+    url: e.url,
+    source: sourceShort(e.source_name),
+  };
+}
+
+/** Notícias institucionais que não interessam ao praticante na home. */
+const ADMIN_RE = /extranet|cotisation|licence|assembl[ée]e g[ée]n[ée]rale|data breach|formation (ssbe|des? (cadres|enseignants))|formation sbe|formation ssbe/i;
+export const isAdminNews = (n) => ADMIN_RE.test(n.title_orig ?? n.title ?? '');

@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import { stats, fmtDate } from '../lib/db.js';
+
+const lastUpdate = fmtDate(stats().lastUpdate);
 
 const { title = 'AikiHub', description = 'Agregador de notícias, eventos e diretório do aikido — Japão, França, Brasil e América do Sul, em português.' } = Astro.props;
 
@@ -11,7 +14,6 @@ const u = (p) => base + p.replace(/^\//, '');
 const path = Astro.url.pathname;
 const isActive = (p) =>
   path === u(p) || path === u(p).replace(/\/$/, '') || path.startsWith(u(p) + '/');
-const active = (p) => (isActive(p) ? 'text-black' : 'text-neutral-500');
 
 const nav = [
   ['agenda', 'Agenda'],
@@ -32,78 +34,91 @@ const photoCredits = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#d3d0a4" />
     <link rel="icon" href={'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">合</text></svg>')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="bg-white text-neutral-900 antialiased selection:bg-neutral-200 selection:text-black min-h-screen flex flex-col overflow-x-hidden font-sans">
+  <body class="bg-washi text-sumi antialiased min-h-screen flex flex-col overflow-x-hidden font-sans">
+    <a href="#conteudo" class="sr-only-focusable absolute left-4 top-3 z-[200] bg-washi px-3 py-2 font-bold">Pular para o conteúdo</a>
 
-    <nav class="sticky top-0 z-100 bg-white/90 backdrop-blur-md border-b border-neutral-900/8 w-full px-6 md:px-12">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <a href={u('')} class="text-base font-bold tracking-tight text-black py-4">
-          aiki<span class="text-gold">.</span>hub <span class="text-neutral-400 font-normal hidden sm:inline">/ agregador de aikido</span>
-        </a>
-        <div class="hidden sm:flex gap-5 md:gap-7 flex-wrap py-4 items-center">
-          {nav.map(([slug, label]) => (
-            <a
-              href={u(slug + '/')}
-              class={`text-xs font-medium uppercase tracking-wide hover:text-black transition-colors ${active(slug)}`}
-            >{label}</a>
-          ))}
+    <header class="tatami sticky top-0 z-100 w-full">
+      <nav aria-label="Principal" class="px-5 md:px-10">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-6">
+          <a href={u('')} class="py-3.5 flex items-baseline gap-2 text-sumi" aria-label="AikiHub, página inicial">
+            <span class="titulo text-[1.35rem] tracking-[-0.01em]">aiki<span class="text-kin">.</span>hub</span>
+            <span class="hidden sm:inline text-sm text-oliva">agregador de aikido em português</span>
+          </a>
+          <ul class="hidden sm:flex gap-1 md:gap-2 items-center">
+            {nav.map(([slug, label]) => (
+              <li>
+                <a
+                  href={u(slug + '/')}
+                  aria-current={isActive(slug) ? 'page' : undefined}
+                  class={`nav-link block px-3 py-2 text-[0.95rem] font-medium ${isActive(slug) ? 'text-sumi is-active' : 'text-oliva hover:text-sumi'}`}
+                >{label}</a>
+              </li>
+            ))}
+          </ul>
+          <button
+            id="nav-toggle"
+            class="sm:hidden p-3 -mr-3 text-sumi"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav-mobile"
+          >
+            <Icon name="menu" class="w-5 h-5 nav-icon-open" />
+            <Icon name="x" class="w-5 h-5 nav-icon-close hidden" />
+          </button>
         </div>
-        <button
-          id="nav-toggle"
-          class="sm:hidden p-3 -mr-3 text-neutral-700 hover:text-black transition-colors"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="nav-mobile"
-        >
-          <Icon name="menu" class="w-5 h-5 nav-icon-open" />
-          <Icon name="x" class="w-5 h-5 nav-icon-close hidden" />
-        </button>
-      </div>
-      <div id="nav-mobile" class="sm:hidden hidden border-t border-neutral-100 pb-3" hidden>
-        {nav.map(([slug, label]) => (
-          <a
-            href={u(slug + '/')}
-            class={`block py-3 px-1 text-sm font-medium uppercase tracking-wide border-b border-neutral-50 last:border-0 ${isActive(slug) ? 'text-black' : 'text-neutral-500'}`}
-          >{label}</a>
-        ))}
-      </div>
-    </nav>
+        <ul id="nav-mobile" class="sm:hidden hidden border-t border-tatami-d pb-2" hidden>
+          {nav.map(([slug, label]) => (
+            <li>
+              <a
+                href={u(slug + '/')}
+                aria-current={isActive(slug) ? 'page' : undefined}
+                class={`block py-3 px-1 text-base font-medium border-b border-tatami-d/60 last:border-0 ${isActive(slug) ? 'text-sumi font-bold' : 'text-oliva'}`}
+              >{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="heri" aria-hidden="true"></div>
+    </header>
 
-    <main class="flex-1">
+    <main id="conteudo" class="flex-1">
       <slot />
     </main>
 
-    <footer class="bg-white border-t border-neutral-200 px-6 sm:px-8">
-      <div class="mx-auto max-w-7xl py-12 flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
-        <div>
-          <div class="font-bold text-lg tracking-tight mb-1">aiki<span class="text-gold">.</span>hub <span class="text-neutral-400 font-normal">agregador</span></div>
-          <p class="text-neutral-500 text-sm font-mono">Título + resumo + link para a fonte original. Conteúdo integral, sempre no site de origem.</p>
+    <footer class="mt-auto">
+      <div class="heri" aria-hidden="true"></div>
+      <div class="bg-heri text-washi px-5 md:px-10">
+        <div class="mx-auto max-w-6xl py-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <div class="titulo text-2xl">aiki<span class="text-kin-l">.</span>hub</div>
+            <p class="mt-2 max-w-[52ch] text-[0.95rem] text-washi/85">Título, resumo e link para a fonte original. O conteúdo integral fica sempre no site de origem.</p>
+          </div>
+          <a href={u('status/')} class="text-[0.95rem] underline decoration-kin-l decoration-2 underline-offset-4 hover:text-kin-l transition-colors">
+            Coleta mais recente: <time datetime={stats().lastUpdate?.slice(0, 10)}>{lastUpdate}</time>
+          </a>
         </div>
-        <a href={u('status/')} class="flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 text-xs font-mono hover:bg-green-100 transition-colors">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-          </span>
-          Atualizado automaticamente
-        </a>
-      </div>
-      <div class="mx-auto max-w-7xl pb-8 -mt-4">
-        <p class="text-[11px] leading-relaxed text-neutral-400 font-mono">
-          Fotos: retrato de Morihei Ueshiba (1939, domínio público)
-          {photoCredits.map(([artist, license, url], i) => (
-            <> · <a href={url} target="_blank" rel="noopener" class="underline decoration-neutral-200 underline-offset-2 hover:text-neutral-600 transition-colors">{artist}</a> ({license})</>
-          ))} — via Wikimedia Commons.
-        </p>
+        <div class="mx-auto max-w-6xl pb-8 border-t border-washi/15 pt-5">
+          <p class="text-xs leading-relaxed text-washi/75">
+            Fotos: retrato de Morihei Ueshiba (1939, domínio público)
+            {photoCredits.map(([artist, license, url]) => (
+              <> · <a href={url} target="_blank" rel="noopener" class="underline decoration-washi/30 underline-offset-2 hover:text-washi">{artist}</a> ({license})</>
+            ))}, via Wikimedia Commons. Fontes tipográficas: Shippori Mincho B1, Zen Kaku Gothic New e Yuji Boku (SIL OFL).
+          </p>
+        </div>
       </div>
     </footer>
+
+    <style>
+      .nav-link { position: relative; }
+      .nav-link.is-active::after {
+        content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem;
+        height: 2px; background: var(--color-heri);
+      }
+    </style>
 
     <script>
       // Menu mobile

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Eyebrow from '../components/Eyebrow.astro';
+import SectionOpener from '../components/SectionOpener.astro';
+import EventCard from '../components/EventCard.astro';
 import Icon from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import { futureEvents, fmtRange, COUNTRY_NAMES } from '../lib/db.js';
@@ -13,23 +14,18 @@ const lineages = [...new Map(
 ).entries()];
 const hasOnline = events.some((e) => e.online);
 
-const TYPE_BADGE = {
-  seminar: ['Seminário', 'bg-blue-50 text-blue-600 border-blue-100'],
-  event: ['Evento', 'bg-emerald-50 text-emerald-700 border-emerald-100'],
-};
+const hasSul = events.some((e) => e.region === 'brasil');
 ---
 <Base title="Agenda — AikiHub">
-  <section class="w-full bg-white py-24 px-6 md:px-12">
-    <div class="max-w-7xl mx-auto">
-      <Eyebrow label="Agenda — eventos futuros" />
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_minmax(200px,280px)] gap-8 md:gap-12 items-end mb-12">
-        <div>
-          <h1 class="text-4xl md:text-6xl font-semibold tracking-tighter text-neutral-900 mb-4 leading-[0.9]">Agenda</h1>
-          <p class="text-base sm:text-lg text-neutral-500 font-mono max-w-2xl">
-            Seminários e eventos futuros de todas as fontes monitoradas. Clique para ver os detalhes na fonte original.
-          </p>
-        </div>
-        <div class="group hidden md:block rounded-2xl overflow-hidden border border-neutral-200 aspect-[4/3]">
+  <section class="tatami px-5 md:px-10">
+    <div class="max-w-6xl mx-auto py-10 md:py-12 grid grid-cols-1 md:grid-cols-[1fr_minmax(200px,260px)] gap-8 md:gap-12 items-end">
+      <div>
+        <SectionOpener kanji="予定" leitura="予定 — yotei, agenda" title="Agenda" level={1} size="lg" />
+        <p class="-mt-3 text-[1.05rem] sm:text-lg text-oliva max-w-[60ch]">
+          Seminários e eventos futuros de todas as fontes monitoradas. Cada card leva aos detalhes na fonte original.
+        </p>
+      </div>
+        <div class="group hidden md:block overflow-hidden border-y-4 border-heri aspect-[4/3]">
           <Picture
             src={seiza}
             formats={['avif', 'webp']}
@@ -40,31 +36,35 @@ const TYPE_BADGE = {
             class="img-reveal w-full h-full object-cover object-top"
           />
         </div>
-      </div>
+    </div>
+    <div class="heri -mx-5 md:-mx-10" aria-hidden="true"></div>
+  </section>
 
+  <section class="px-5 md:px-10 pt-10 pb-16">
+    <div class="max-w-6xl mx-auto">
       <!-- Filtros -->
       <div class="flex flex-col gap-4 mb-12" id="filters">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mr-2 inline-flex items-center gap-1.5"><Icon name="globe" class="w-3 h-3" /> País</span>
-          <button data-filter="country" data-value="" class="filter-pill is-active">Todos</button>
+          <span class="text-sm font-bold text-oliva mr-2 inline-flex items-center gap-1.5"><Icon name="globe" class="w-3 h-3" /> País</span>
+          <button data-filter="country" data-value="" class="filter-pill is-active" aria-pressed="true">Todos</button>
           {countries.map((c) => (
-            <button data-filter="country" data-value={c} class="filter-pill">{COUNTRY_NAMES[c] ?? c}</button>
+            <button data-filter="country" data-value={c} class="filter-pill" aria-pressed="false">{COUNTRY_NAMES[c] ?? c}</button>
           ))}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mr-2 inline-flex items-center gap-1.5"><Icon name="network" class="w-3 h-3" /> Linhagem</span>
-          <button data-filter="lineage" data-value="" class="filter-pill is-active">Todas</button>
+          <span class="text-sm font-bold text-oliva mr-2 inline-flex items-center gap-1.5"><Icon name="network" class="w-3 h-3" /> Linhagem</span>
+          <button data-filter="lineage" data-value="" class="filter-pill is-active" aria-pressed="true">Todas</button>
           {lineages.map(([id, name]) => (
-            <button data-filter="lineage" data-value={id} class="filter-pill">{name}</button>
+            <button data-filter="lineage" data-value={id} class="filter-pill" aria-pressed="false">{name}</button>
           ))}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mr-2 inline-flex items-center gap-1.5"><Icon name="filter" class="w-3 h-3" /> Mais</span>
-          <button data-filter="region" data-value="sul_br" class="filter-pill filter-toggle">
-            <Icon name="map-pin" class="w-3 h-3" /> Perto de mim (Sul do Brasil)
+          <span class="text-sm font-bold text-oliva mr-2 inline-flex items-center gap-1.5"><Icon name="filter" class="w-3 h-3" /> Mais</span>
+          <button data-filter="region" data-value="brasil" class="filter-pill filter-toggle" aria-pressed="false">
+            <Icon name="map-pin" class="w-3 h-3" /> Só no Brasil
           </button>
           {hasOnline && (
-            <button data-filter="online" data-value="1" class="filter-pill filter-toggle">
+            <button data-filter="online" data-value="1" class="filter-pill filter-toggle" aria-pressed="false">
               <Icon name="wifi" class="w-3 h-3" /> Online
             </button>
           )}
@@ -72,41 +72,23 @@ const TYPE_BADGE = {
       </div>
 
       <!-- Lista -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="event-grid">
-        {events.map((e) => {
-          const [typeLabel, typeCls] = TYPE_BADGE[e.title?.toLowerCase().includes('stage') || e.instructor ? 'seminar' : 'event'] ?? TYPE_BADGE.event;
-          return (
-            <a
-              href={e.url} target="_blank" rel="noopener"
-              class="event-card group bg-white border border-neutral-200 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 block"
-              data-country={e.country ?? ''}
-              data-lineage={e.lineage ?? ''}
-              data-region={e.region ?? ''}
-              data-online={e.online ? '1' : '0'}
-            >
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="text-xs text-neutral-900 font-mono font-semibold">{fmtRange(e.starts_at, e.ends_at)}</span>
-                <span class={`inline-flex gap-1.5 items-center px-3 py-1 rounded-full text-xs font-medium font-mono border ${typeCls}`}>{typeLabel}</span>
-              </div>
-              <h2 class="text-lg font-semibold text-neutral-900 mb-4 leading-snug group-hover:text-blue-600 transition-colors">{e.title}</h2>
-              <div class="flex flex-col gap-1.5 text-xs text-neutral-500 font-mono">
-                <span class="inline-flex items-center gap-1.5"><Icon name="map-pin" class="w-3 h-3" />{[e.city, COUNTRY_NAMES[e.country] ?? e.country].filter(Boolean).join(' · ')}</span>
-                {e.instructor && <span class="inline-flex items-center gap-1.5"><Icon name="user" class="w-3 h-3" />{e.instructor}</span>}
-                {e.lineage_name && <span class="inline-flex items-center gap-1.5"><Icon name="network" class="w-3 h-3" />{e.lineage_name}</span>}
-              </div>
-              <div class="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between">
-                <span class="text-xs text-neutral-400 font-mono">{e.source_name}</span>
-                <Icon name="arrow-up-right" class="w-4 h-4 text-neutral-300 group-hover:text-neutral-900 transition-colors" />
-              </div>
-            </a>
-          );
-        })}
-      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-5" id="event-grid" aria-live="polite">
+        {events.map((e) => (
+          <li
+            class="event-card"
+            data-country={e.country ?? ''}
+            data-lineage={e.lineage ?? ''}
+            data-region={e.region ?? ''}
+            data-online={e.online ? '1' : '0'}
+          >
+            <EventCard event={e} headingLevel={2} class="h-full" />
+          </li>
+        ))}
+      </ul>
 
-      <div id="empty-state" class="hidden text-center py-24">
-        <Icon name="calendar" class="w-8 h-8 mx-auto text-neutral-300 mb-4" />
-        <p class="text-neutral-500 font-mono text-sm">Nenhum evento futuro com esses filtros.</p>
-        <p class="text-neutral-400 font-mono text-xs mt-2">As fontes do Brasil ainda não publicaram eventos futuros — novos aparecem aqui automaticamente.</p>
+      <div id="empty-state" class="hidden modulo p-6 mt-2" role="status">
+        <p class="font-bold text-sumi">Nenhum evento futuro com esses filtros.</p>
+        <p class="mt-1 text-sumi-2 max-w-[62ch]">{hasSul ? 'Tente outra combinação de país e linhagem.' : 'As fontes do Brasil ainda não publicaram eventos futuros. Novos eventos aparecem aqui automaticamente depois de cada coleta.'}</p>
       </div>
     </div>
   </section>
@@ -114,13 +96,14 @@ const TYPE_BADGE = {
   <style>
     .filter-pill {
       display: inline-flex; align-items: center; gap: 0.375rem;
-      padding: 0.5rem 1rem; min-height: 40px; border-radius: 9999px;
-      border: 1px solid var(--color-neutral-200); background: white;
-      font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-neutral-600);
-      cursor: pointer; transition: all 0.2s; touch-action: manipulation;
+      padding: 0.4rem 1rem; min-height: 44px; border-radius: 4px;
+      border: 1px solid var(--color-tatami-d); background: var(--color-washi);
+      font-size: 0.95rem; font-weight: 500; color: var(--color-sumi-2);
+      cursor: pointer; touch-action: manipulation;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .filter-pill:hover { background: var(--color-neutral-50); }
-    .filter-pill.is-active { background: var(--color-neutral-900); color: white; border-color: var(--color-neutral-900); }
+    .filter-pill:hover { border-color: var(--color-oliva); color: var(--color-sumi); }
+    .filter-pill.is-active { background: var(--color-heri); color: var(--color-washi); border-color: var(--color-heri); }
   </style>
 
   <script>
@@ -151,11 +134,13 @@ const TYPE_BADGE = {
         const isToggle = el.classList.contains('filter-toggle');
         if (isToggle) {
           const on = el.classList.toggle('is-active');
+          el.setAttribute('aria-pressed', String(on));
           state[group] = on ? el.dataset.value! : '';
         } else {
           document.querySelectorAll(`.filter-pill[data-filter="${group}"]`)
-            .forEach((p) => p.classList.remove('is-active'));
+            .forEach((p) => { p.classList.remove('is-active'); p.setAttribute('aria-pressed', 'false'); });
           el.classList.add('is-active');
+          el.setAttribute('aria-pressed', 'true');
           state[group] = el.dataset.value!;
         }
         apply();

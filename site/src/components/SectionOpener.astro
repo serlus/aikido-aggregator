@@ -1,0 +1,35 @@
+---
+// Abertura de seção: kanji pincelado como marca (decorativo, com leitura
+// oculta para leitores de tela) + título em mincho + link opcional.
+// Substitui o antigo Eyebrow (rótulo acima do título).
+import Icon from './Icon.astro';
+
+const {
+  kanji,          // ex.: '予定'
+  leitura,        // ex.: 'yotei, agenda' (title do kanji)
+  title,
+  level = 2,
+  href,
+  linkLabel,
+  size = 'md',    // 'md' para seções, 'lg' para o título da página
+  id,
+} = Astro.props;
+const H = `h${level}`;
+const titleCls = size === 'lg'
+  ? 'text-[clamp(2.25rem,6vw,4rem)]'
+  : 'text-[clamp(1.75rem,4vw,2.75rem)]';
+const markCls = size === 'lg'
+  ? 'text-[clamp(2.75rem,7vw,4.75rem)]'
+  : 'text-[clamp(2.25rem,5vw,3.25rem)]';
+---
+<div class="flex items-end justify-between gap-x-6 gap-y-3 flex-wrap mb-8">
+  <div class="flex items-end gap-4 sm:gap-5 min-w-0">
+    <span class={`marca ${markCls} -mb-1`} aria-hidden="true" title={leitura}>{kanji}</span>
+    <H id={id} class={`titulo ${titleCls} text-sumi`}>{title}</H>
+  </div>
+  {href && (
+    <a href={href} class="link-kin inline-flex items-center gap-1.5 text-base font-bold pb-1">
+      {linkLabel}<Icon name="arrow-right" class="w-4 h-4" />
+    </a>
+  )}
+</div>
