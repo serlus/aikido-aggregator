@@ -19,11 +19,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import sqlite3
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 import yaml
 
@@ -71,6 +72,27 @@ def resolve_endpoint(src: dict) -> str:
     if engine == "rss":
         return urljoin(src["url"], "/feed/")
     return src["url"]
+
+
+PRISMIC_PAGE_SIZE = 100
+
+
+def resolve_prismic(fetcher: Fetcher, src: dict) -> str:
+    """Engine `prismic`: lê a ref "master" atual em /api/v2 e monta a busca
+    pelos tipos de `prismic_types` (todas as línguas). A ref muda a cada
+    publicação no CMS, por isso é resolvida a cada coleta."""
+    api = src["endpoints"]["prismic"].rstrip("/")
+    root = fetcher.fetch(api)
+    if root.status != 200:
+        raise RuntimeError(f"prismic api http_{root.status}")
+    refs = json.loads(root.text).get("refs") or []
+    master = next((r["ref"] for r in refs if r.get("isMasterRef")), None)
+    if not master:
+        raise RuntimeError("prismic api sem ref master")
+    types = ",".join(f'"{t}"' for t in src.get("prismic_types") or [])
+    q = quote(f"[[any(document.type,[{types}])]]")
+    return (f"{api}/documents/search?ref={master}&q={q}"
+            f"&pageSize={PRISMIC_PAGE_SIZE}&lang=*")
 
 
 def last_fetch(conn: sqlite3.Connection, source_id: str, endpoint: str) -> tuple | None:
@@ -121,14 +143,14 @@ def record_fetch(
 def upsert_event(conn: sqlite3.Connection, item_id: int, it, lineage: str | None) -> None:
     conn.execute(
         "INSERT INTO events (item_id, starts_at, ends_at, tz, city, country,"
-        " online, instructor, lineage)"
-        " VALUES (?,?,?,?,?,?,?,?,?)"
+        " online, instructor, lineage, image_url)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?)"
         " ON CONFLICT(item_id) DO UPDATE SET starts_at=excluded.starts_at,"
         " ends_at=excluded.ends_at, tz=excluded.tz, city=excluded.city,"
         " country=excluded.country, online=excluded.online,"
-        " instructor=excluded.instructor",
+        " instructor=excluded.instructor, image_url=excluded.image_url",
         (item_id, it.starts_at, it.ends_at, it.tz, it.city, it.country,
-         it.online, it.instructor, lineage),
+         it.online, it.instructor, lineage, getattr(it, "image_url", None)),
     )
 
 
@@ -138,8 +160,10 @@ def upsert_items(conn: sqlite3.Connection, src: dict, items) -> tuple[int, int]:
     ganham/atualizam linha em events."""
     new = updated = 0
     for it in items:
-        chash = hashlib.sha256(
-            f"{it.title}|{it.summary or ''}|{it.starts_at or ''}|{it.city or ''}".encode()
+        chash = hashlib.sha256((
+            f"{it.title}|{it.summary or ''}|{it.starts_at or ''}|{it.city or ''}"
+            + (f"|{it.image_url}" if getattr(it, "image_url", None) else "")
+            ).encode()
         ).hexdigest()[:16]
         row = conn.execute(
             "SELECT id, content_hash FROM items WHERE url=?", (it.url,)
@@ -174,7 +198,15 @@ def ingest_source(conn: sqlite3.Connection, fetcher: Fetcher, src: dict) -> str:
     sid = src["id"]
     headless = src.get("engine") == "headless"
 
-    endpoint = resolve_endpoint(src)
+    if src.get("engine") == "prismic":
+        try:
+            endpoint = resolve_prismic(fetcher, src)
+        except Exception as e:
+            api = (src.get("endpoints") or {}).get("prismic", src["url"])
+            record_fetch(conn, sid, api, error=f"{type(e).__name__}: {e}"[:200])
+            return f"[{sid}] ERROR prismic {type(e).__name__}: {e}"
+    else:
+        endpoint = resolve_endpoint(src)
     prev = last_fetch(conn, sid, endpoint)
     prev_hash, etag, last_modified = prev if prev else (None, None, None)
 
