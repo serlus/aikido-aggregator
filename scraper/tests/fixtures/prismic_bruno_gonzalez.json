@@ -116,6 +116,64 @@
      }
     ]
    }
+  },
+  {
+   "id": "R1",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "datedebut": "2027-01-09",
+    "datefin": "2027-01-10",
+    "lieu": "Bonn Germany 🇩🇪",
+    "affiche": {
+     "link_type": "Media",
+     "key": "k",
+     "kind": "image",
+     "id": "bonn",
+     "url": "https://images.prismic.io/aikidobrunogonzalez/bonn.jpeg?auto=format,compress?auto=compress,format",
+     "name": "bonn.jpeg",
+     "size": "1",
+     "width": "1158",
+     "height": "1642"
+    },
+    "canceled": false
+   }
+  },
+  {
+   "id": "R2",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "datedebut": "2027-03-01",
+    "datefin": "2027-03-01",
+    "lieu": "Annulé 🇫🇷",
+    "affiche": {
+     "link_type": "Any"
+    },
+    "canceled": true
+   }
+  },
+  {
+   "id": "R3",
+   "uid": null,
+   "type": "stagecustomtype",
+   "lang": "fr-fr",
+   "last_publication_date": "2026-11-20T10:00:00+0000",
+   "data": {
+    "datedebut": "2026-11-22",
+    "datefin": "2026-11-22",
+    "lieu": "Paris 🇫🇷",
+    "affiche": {
+     "link_type": "Web",
+     "key": "k",
+     "url": "https://exemplo.fr/stage"
+    },
+    "canceled": false
+   }
   }
  ]
 }

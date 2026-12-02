@@ -10,8 +10,12 @@ O schema dos documentos não é público, então o parser reconhece os tipos de
 campo padrão do Prismic em vez de nomes de campo:
   - Date "AAAA-MM-DD" e Timestamp ISO → datas do seminário (mín. = início,
     máx. = fim);
-  - Image {url, dimensions, alt} → cartaz (miniatura servida pela CDN do
-    Prismic, com ?w=640);
+  - Image {url, dimensions, alt} ou Link para mídia {link_type: "Media",
+    kind: "image", url} → cartaz (miniatura servida pela CDN do Prismic,
+    com ?w=640). No site real o cartaz é o campo `affiche`, um Link;
+  - Boolean `canceled: true` → seminário cancelado, ignorado.
+Schema real observado em 2026-12-02 (stagecustomtype): datedebut, datefin,
+lieu, affiche, canceled.
   - Key Text (str) e Rich Text ([{type, text}]) → local, ex.:
     "Helsinki Finland 🇫🇮", "Campinas Brazil 🇧🇷".
 Um "seminário" é qualquer objeto (documento ou item de grupo) com ao menos
@@ -87,7 +91,9 @@ def _rich_text(value) -> str | None:
 
 
 def _is_image(v) -> bool:
-    return isinstance(v, dict) and isinstance(v.get("url"), str) and "dimensions" in v
+    if not isinstance(v, dict) or not isinstance(v.get("url"), str):
+        return False
+    return "dimensions" in v or (v.get("link_type") == "Media" and v.get("kind") == "image")
 
 
 def _poster(url: str) -> str:
@@ -176,6 +182,8 @@ def parse(result, source: dict) -> list[Item]:
     seen: set[tuple[str, str]] = set()
     for doc in docs:
         for obj in _stage_objects(doc.get("data") or {}):
+            if obj.get("canceled") is True:
+                continue
             dates = _direct_dates(obj)
             city, country = _place(_texts(obj))
             if not city and not country:
