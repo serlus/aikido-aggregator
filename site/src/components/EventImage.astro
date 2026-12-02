@@ -1,0 +1,41 @@
+---
+// Imagem do card de evento: cartaz (da fonte ou miniatura do PDF) ou, sem
+// cartaz, uma foto publicada pela própria fonte. Clicar abre o original em
+// tamanho real (PDF, JPG ou o cartaz do Prismic sem redução) em nova aba.
+// Fica acima do link do card (z-10), que cobre o resto do módulo.
+const { v, variant = 'full' } = Astro.props;   // variant: 'full' (sm+) | 'mini' (celular)
+const isFoto = v.imageKind === 'foto';
+const label = isFoto ? 'Foto' : 'Cartaz';
+const alt = isFoto
+  ? ''   // foto ilustrativa da fonte: decorativa, o crédito está na legenda
+  : `Cartaz do evento${v.place ? ` em ${v.place}` : ''}, publicado por ${v.imageCredit}`;
+const linkText = isFoto ? 'Abrir a foto em tamanho original' : 'Abrir o cartaz original';
+const full = variant === 'full';
+---
+<figure class={full ? 'cartaz hidden sm:block flex-none sm:w-[6.5rem] md:w-[7.5rem] self-start' : 'cartaz cartaz-mini sm:hidden mt-3'}>
+  <a href={v.imageHref} target="_blank" rel="noopener" class="relative z-10 block group/img"
+     title={linkText}>
+    <span class={`block aspect-[4/5] overflow-hidden border border-tatami-d bg-washi ${isFoto ? 'foto' : ''}`}>
+      <img
+        src={v.image}
+        alt={alt}
+        width={full ? 240 : 128} height={full ? 300 : 160}
+        loading="lazy" decoding="async" referrerpolicy="no-referrer"
+        class={`block w-full object-cover ${v.imageCut ? 'h-[113%]' : 'h-full'} ${isFoto ? '' : 'object-top'}`}
+        style={isFoto && v.imagePos ? `object-position: ${v.imagePos}` : undefined}
+        onerror="this.closest('figure').remove()"
+      />
+    </span>
+    <span class="sr-only"> {linkText} (nova aba)</span>
+  </a>
+  {full && (
+    <figcaption class="mt-1 text-[0.75rem] leading-tight text-meta">{label}: {v.imageCredit}</figcaption>
+  )}
+</figure>
+
+<style>
+  .cartaz img { transition: filter 0.25s ease, transform 0.35s ease; filter: saturate(0.9); }
+  .cartaz .foto img { filter: saturate(0.75) contrast(1.02); }
+  .cartaz a:hover img { filter: none; transform: scale(1.03); }
+  .cartaz a:focus-visible { outline: 2px solid var(--color-kin); outline-offset: 2px; }
+</style>

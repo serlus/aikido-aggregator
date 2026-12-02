@@ -2,6 +2,7 @@
 // Card de evento no módulo de tatame (proporção 2:1, bordas longas em heri).
 // Recebe uma linha de futureEvents(); a apresentação vem de eventView().
 import Icon from './Icon.astro';
+import EventImage from './EventImage.astro';
 import { eventView, LANG_LABEL, LANG_ATTR } from '../lib/present.js';
 
 const { event, headingLevel = 3, class: cls = '', ...rest } = Astro.props;
@@ -15,21 +16,12 @@ const H = `h${headingLevel}`;
     <span class="block mt-1.5 text-sm font-bold text-sumi">{v.date.month}</span>
     <span class="block text-xs text-meta tabular-nums">{v.date.year}</span>
   </time>
-  {v.image && (
-    <img
-      src={v.image}
-      alt={`Cartaz do seminário ${v.place ? `em ${v.place}` : ''}, publicado por ${v.source}`}
-      width="128" height="160"
-      loading="lazy" decoding="async" referrerpolicy="no-referrer"
-      class="cartaz-mini sm:hidden mt-3 block w-full aspect-[4/5] object-cover object-top border border-tatami-d bg-washi"
-      onerror="this.remove()"
-    />
-  )}
+  {v.image && <EventImage v={v} variant="mini" />}
   </div>
 
   <div class="min-w-0 flex-1 flex flex-col">
     <H class="titulo text-[1.3rem] sm:text-[1.55rem]">
-      <a href={v.url} target="_blank" rel="noopener" class="after:absolute after:inset-0 group-hover:text-kin transition-colors">
+      <a href={v.href} target="_blank" rel="noopener" class="after:absolute after:inset-0 group-hover:text-kin transition-colors">
         {v.title}<span class="sr-only"> (abre o site da fonte em nova aba)</span>
       </a>
     </H>
@@ -69,19 +61,7 @@ const H = `h${headingLevel}`;
     </p>
   </div>
 
-  {v.image && (
-    <figure class="cartaz hidden sm:block flex-none sm:w-[6.5rem] md:w-[7.5rem] self-start">
-      <img
-        src={v.image}
-        alt={`Cartaz do seminário ${v.place ? `em ${v.place}` : ''}, publicado por ${v.source}`}
-        width="240" height="300"
-        loading="lazy" decoding="async" referrerpolicy="no-referrer"
-        class="block w-full aspect-[4/5] object-cover object-top border border-tatami-d bg-washi"
-        onerror="this.closest('figure').remove()"
-      />
-      <figcaption class="mt-1 text-[0.75rem] leading-tight text-meta">Cartaz: {v.source}</figcaption>
-    </figure>
-  )}
+  {v.image && <EventImage v={v} />}
 </article>
 
 <style>
@@ -89,8 +69,6 @@ const H = `h${headingLevel}`;
   .evento:hover { background-color: #f2f0dd; border-inline-color: var(--color-oliva); }
   .evento:focus-within { outline: 2px solid var(--color-kin); outline-offset: 3px; }
   .evento a:focus-visible { outline: none; }
-  .cartaz img { transition: filter 0.25s ease; filter: saturate(0.9); }
-  .evento:hover .cartaz img { filter: none; }
   @media (min-width: 768px) {
     .evento { aspect-ratio: 2 / 1; }
   }

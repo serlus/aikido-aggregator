@@ -40,6 +40,40 @@ const SOURCE_INSTRUCTOR = {
 const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
 export const posterUrl = (u) => (!u ? null : /^https?:\/\//.test(u) ? u : BASE + u.replace(/^\//, ''));
 
+/**
+ * Foto de fallback por fonte: quando o evento não tem cartaz, o card mostra
+ * uma foto publicada pela própria fonte (servida de lá; nunca copiada).
+ * pos = object-position do recorte 4:5; cut = esconder a faixa de baixo
+ * (texto gravado na foto).
+ */
+const SOURCE_PHOTO = {
+  christian_tissier_agenda: {
+    src: 'https://christiantissier.com/wp-content/uploads/2024/02/building-exterior-copie-1024x480.webp',
+    pos: '66% 0%', cut: true, credit: 'site de Christian Tissier',
+  },
+  bruno_gonzalez_agenda: {
+    src: 'https://aikido-brunogonzalez.com/open-graph-image-1200-630.jpg',
+    pos: '44% 50%', cut: false, credit: 'site de Bruno Gonzalez',
+  },
+  aikikai_jp_agenda: {
+    src: 'https://aikikai.or.jp/wp-content/themes/aiki-kai/dist/img/img-slider03.jpg',
+    pos: '55% 50%', cut: false, credit: 'Aikikai (Hombu Dojo)',
+  },
+};
+
+const FILE_RE = /\.(pdf|jpe?g|png|webp|gif)(#.*)?$/i;
+
+/** Link do cartaz em tamanho original: PDF de origem, imagem sem redução. */
+function posterHref(image, itemUrl) {
+  if (!image) return null;
+  if (image.startsWith('cartazes/')) return (itemUrl ?? '').split('#')[0] || null;
+  try {
+    const u = new URL(image);
+    if (u.hostname === 'images.prismic.io') { u.searchParams.delete('w'); return u.toString(); }
+  } catch { /* caminho relativo */ }
+  return posterUrl(image);
+}
+
 /** Fontes cujo título é montado pelo parser (não há título na fonte). */
 const COMPOSED_TITLE_SOURCES = new Set(['bruno_gonzalez_agenda']);
 
@@ -106,6 +140,18 @@ function addsInfo(orig, city) {
   return rest.length > 0;
 }
 
+function cardImage(e) {
+  const src = sourceShort(e.source_name);
+  if (e.image_url) {
+    return { image: posterUrl(e.image_url), imageHref: posterHref(e.image_url, e.url),
+             imageKind: 'cartaz', imageCredit: src };
+  }
+  const f = SOURCE_PHOTO[e.source_id];
+  if (f) return { image: f.src, imageHref: f.src, imageKind: 'foto', imageCredit: f.credit,
+                  imagePos: f.pos, imageCut: f.cut };
+  return { image: null };
+}
+
 /** Tudo que o card de evento mostra. */
 export function eventView(e) {
   const instructor = e.instructor ?? SOURCE_INSTRUCTOR[e.source_id] ?? null;
@@ -126,7 +172,10 @@ export function eventView(e) {
     lineage: e.lineage ? (LINEAGE_SHORT[e.lineage] ?? e.lineage_name ?? e.lineage) : null,
     place: where.label,
     region: regionGroup(e.region),
-    image: posterUrl(e.image_url),
+    // imagem do card: cartaz (da fonte ou gerado do PDF) ou foto da fonte
+    ...cardImage(e),
+    // card e título levam à página da fonte; arquivo (PDF/JPG) só pela imagem
+    href: e.url && FILE_RE.test(e.url) ? (e.source_url ?? e.url) : e.url,
     online: Boolean(e.online),
     date: dateBlock(e.starts_at, e.ends_at),
     original: showOriginal ? { text: e.title_orig, lang: e.lang } : null,
