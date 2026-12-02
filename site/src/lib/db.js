@@ -61,7 +61,7 @@ export function futureEvents() {
            e.online, e.instructor, e.lineage, ${hasImage ? 'e.image_url' : 'NULL AS image_url'},
            COALESCE(i.title_pt, i.title) AS title, i.url,
            i.title AS title_orig, i.title_pt, i.lang, i.type,
-           s.id AS source_id, s.name AS source_name,
+           s.id AS source_id, s.name AS source_name, s.url AS source_url,
            l.name AS lineage_name
     FROM events e
     JOIN items i   ON i.id = e.item_id
