@@ -1,45 +1,45 @@
 # Relatório de frequência de atualização
 
-_Gerado em 2026-12-05 17:51 UTC · fonte: db/probes.sqlite_
+_Gerado em 2026-12-06 17:44 UTC · fonte: db/probes.sqlite_
 
 | Fonte | País | Probes | Mudanças | Erros | Última mudança | Intervalo médio | Cadência recomendada |
 |---|---|---|---|---|---|---|---|
-| AAA — Aikido Association of America | US | 131 | 0 | 3 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| ACAI — Associação Catarinense de Aikidō | BR | 135 | 1 | 1 | 2026-08-20T09:36:43+00:00 | 134.7d | **monthly** |
-| Aikido Journal | US | 131 | 130 | 0 | 2026-12-05T17:51:02+00:00 | 1.0d | **daily** |
-| Aikido Paraná Brasil | BR | 135 | 4 | 1 | 2026-09-20T13:29:45+00:00 | 33.7d | **monthly** |
-| Aikido Rio de Janeiro (Ichitami Shikanai) | BR | 131 | 4 | 0 | 2026-11-27T18:45:09+00:00 | 32.8d | **monthly** |
-| ABAI — Federação Baiana de Aikido | BR | 135 | 1 | 40 | 2026-09-25T14:29:32+00:00 | 134.7d | **monthly** |
-| Aikikai Argentina (Asociación — Daniel Sandoval) | AR | 131 | 0 | 1 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| Aikikai Foundation (Hombu Dojo) | JP | 135 | 0 | 7 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| Aikikai Hombu — agenda oficial de eventos | JP | 134 | 0 | 7 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| Dojô Ame no Iwaya (Viamão/RS) | BR | 135 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| ASA — Asociación Sudamericana de Aikido | AR | 131 | 2 | 1 | 2026-11-26T18:53:22+00:00 | 65.6d | **monthly** |
-| Birankai North America | US | 131 | 1 | 5 | 2026-10-27T15:12:43+00:00 | 131.2d | **monthly** |
-| Bruno Gonzalez — site oficial (agenda de seminários) | FR | 3 | 0 | 0 | — | — | **aguardando dados (≥7 dias)** |
-| CAF — Canadian Aikido Federation | CA | 131 | 20 | 3 | 2026-11-29T17:29:47+00:00 | 6.6d | **weekly** |
-| Cercle Christian Tissier (Vincennes) | FR | 136 | 8 | 1 | 2026-11-06T16:38:14+00:00 | 16.8d | **biweekly** |
-| Christian Tissier — site oficial (agenda de estágios) | FR | 135 | 6 | 0 | 2026-11-12T17:25:12+00:00 | 22.4d | **monthly** |
+| AAA — Aikido Association of America | US | 132 | 0 | 3 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| ACAI — Associação Catarinense de Aikidō | BR | 136 | 1 | 1 | 2026-08-20T09:36:43+00:00 | 135.7d | **monthly** |
+| Aikido Journal | US | 132 | 131 | 0 | 2026-12-06T17:44:17+00:00 | 1.0d | **daily** |
+| Aikido Paraná Brasil | BR | 136 | 4 | 1 | 2026-09-20T13:29:45+00:00 | 33.9d | **monthly** |
+| Aikido Rio de Janeiro (Ichitami Shikanai) | BR | 132 | 4 | 0 | 2026-11-27T18:45:09+00:00 | 33.1d | **monthly** |
+| ABAI — Federação Baiana de Aikido | BR | 136 | 1 | 41 | 2026-09-25T14:29:32+00:00 | 135.7d | **monthly** |
+| Aikikai Argentina (Asociación — Daniel Sandoval) | AR | 132 | 0 | 1 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| Aikikai Foundation (Hombu Dojo) | JP | 136 | 0 | 7 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| Aikikai Hombu — agenda oficial de eventos | JP | 135 | 0 | 7 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| Dojô Ame no Iwaya (Viamão/RS) | BR | 136 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| ASA — Asociación Sudamericana de Aikido | AR | 132 | 2 | 1 | 2026-11-26T18:53:22+00:00 | 66.1d | **monthly** |
+| Birankai North America | US | 132 | 1 | 5 | 2026-10-27T15:12:43+00:00 | 132.2d | **monthly** |
+| Bruno Gonzalez — site oficial (agenda de seminários) | FR | 4 | 0 | 0 | — | — | **aguardando dados (≥7 dias)** |
+| CAF — Canadian Aikido Federation | CA | 132 | 20 | 3 | 2026-11-29T17:29:47+00:00 | 6.6d | **weekly** |
+| Cercle Christian Tissier (Vincennes) | FR | 137 | 8 | 1 | 2026-11-06T16:38:14+00:00 | 17.0d | **biweekly** |
+| Christian Tissier — site oficial (agenda de estágios) | FR | 136 | 6 | 0 | 2026-11-12T17:25:12+00:00 | 22.6d | **monthly** |
 | circulo_aikikai_ar | ? | 5 | 0 | 5 | — | — | **aguardando dados (≥7 dias)** |
-| DAB — Deutscher Aikido-Bund | DE | 131 | 130 | 0 | 2026-12-05T17:50:40+00:00 | 1.0d | **daily** |
-| Daishō Aikido Dojo (Criciúma/SC) | BR | 135 | 2 | 5 | 2026-10-26T15:57:07+00:00 | 67.3d | **monthly** |
-| FEBRAI — Federação Brasileira de Aikido | BR | 135 | 132 | 0 | 2026-12-05T17:49:43+00:00 | 1.0d | **daily** |
-| FECHIAI — Federación Chilena de Aikido | CL | 131 | 0 | 2 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| Federación Aikikai Argentina | AR | 131 | 21 | 1 | 2026-11-15T16:08:49+00:00 | 6.2d | **weekly** |
-| FEDENACHAA (Chile) | CL | 135 | 0 | 63 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| FEPAI-Brasil — Federação Paulista de Aikido | BR | 135 | 3 | 8 | 2026-09-29T15:27:40+00:00 | 44.9d | **monthly** |
-| FFAAA — Fédération Française d'Aïkido, Aïkibudo et Affinitaires | FR | 135 | 19 | 0 | 2026-12-05T17:49:11+00:00 | 7.1d | **weekly** |
-| FPA — Federação Portuguesa de Aikido | PT | 131 | 10 | 3 | 2026-12-05T17:50:43+00:00 | 13.1d | **biweekly** |
-| Guillaume Erard — artigos e documentários | JP | 131 | 127 | 2 | 2026-12-05T17:51:05+00:00 | 1.0d | **daily** |
-| ICA — Instituto Catarinense de Aikido | BR | 135 | 0 | 1 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| INSBRAI — Instituto Sul-Brasileiro de Aikido (Porto Alegre/RS) | BR | 131 | 123 | 2 | 2026-12-05T17:49:59+00:00 | 1.1d | **daily** |
-| Iwama Shinshin Aikishuren Kai | JP | 135 | 4 | 2 | 2026-11-07T15:30:15+00:00 | 33.7d | **monthly** |
-| Federação Mineira de Aikido | BR | 135 | 0 | 5 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| OAA — Organización Argentina de Aikido | AR | 131 | 3 | 17 | 2026-10-26T15:58:54+00:00 | 43.7d | **monthly** |
-| Shoyukan Aikikai Brasil | BR | 135 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| Instituto Takemussu / Confederação Brasileira de Aikido - Brazil Aikikai | BR | 135 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
-| USAF — United States Aikido Federation | US | 131 | 3 | 0 | 2026-08-22T09:30:09+00:00 | 43.7d | **monthly** |
-| Yoshinkan Aikido Honbu | JP | 135 | 10 | 1 | 2026-11-27T18:44:02+00:00 | 13.5d | **biweekly** |
+| DAB — Deutscher Aikido-Bund | DE | 132 | 131 | 0 | 2026-12-06T17:43:46+00:00 | 1.0d | **daily** |
+| Daishō Aikido Dojo (Criciúma/SC) | BR | 136 | 2 | 5 | 2026-10-26T15:57:07+00:00 | 67.8d | **monthly** |
+| FEBRAI — Federação Brasileira de Aikido | BR | 136 | 133 | 0 | 2026-12-06T17:42:55+00:00 | 1.0d | **daily** |
+| FECHIAI — Federación Chilena de Aikido | CL | 132 | 0 | 2 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| Federación Aikikai Argentina | AR | 132 | 21 | 1 | 2026-11-15T16:08:49+00:00 | 6.3d | **weekly** |
+| FEDENACHAA (Chile) | CL | 136 | 0 | 63 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| FEPAI-Brasil — Federação Paulista de Aikido | BR | 136 | 3 | 8 | 2026-09-29T15:27:40+00:00 | 45.2d | **monthly** |
+| FFAAA — Fédération Française d'Aïkido, Aïkibudo et Affinitaires | FR | 136 | 19 | 0 | 2026-12-05T17:49:11+00:00 | 7.1d | **weekly** |
+| FPA — Federação Portuguesa de Aikido | PT | 132 | 10 | 3 | 2026-12-05T17:50:43+00:00 | 13.2d | **biweekly** |
+| Guillaume Erard — artigos e documentários | JP | 132 | 128 | 2 | 2026-12-06T17:44:20+00:00 | 1.0d | **daily** |
+| ICA — Instituto Catarinense de Aikido | BR | 136 | 0 | 1 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| INSBRAI — Instituto Sul-Brasileiro de Aikido (Porto Alegre/RS) | BR | 132 | 124 | 2 | 2026-12-06T17:43:12+00:00 | 1.1d | **daily** |
+| Iwama Shinshin Aikishuren Kai | JP | 136 | 4 | 2 | 2026-11-07T15:30:15+00:00 | 33.9d | **monthly** |
+| Federação Mineira de Aikido | BR | 136 | 0 | 5 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| OAA — Organización Argentina de Aikido | AR | 132 | 3 | 17 | 2026-10-26T15:58:54+00:00 | 44.1d | **monthly** |
+| Shoyukan Aikikai Brasil | BR | 136 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| Instituto Takemussu / Confederação Brasileira de Aikido - Brazil Aikikai | BR | 136 | 0 | 0 | — | — | **monthly (nenhuma mudança ainda — revisar aos 60d)** |
+| USAF — United States Aikido Federation | US | 132 | 3 | 0 | 2026-08-22T09:30:09+00:00 | 44.1d | **monthly** |
+| Yoshinkan Aikido Honbu | JP | 136 | 10 | 1 | 2026-11-27T18:44:02+00:00 | 13.6d | **biweekly** |
 
 ## Endpoints estruturados descobertos (usar em vez de scraping!)
 
